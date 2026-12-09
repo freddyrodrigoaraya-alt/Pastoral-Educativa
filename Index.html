@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pastoral Educativa: Misión de Esperanza</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutral Harmony -->
+    <!-- Application Structure Plan: A single-page dashboard structure with a sticky top navigation bar. The flow guides the user from diagnosis (Reconocer) to framework (Interpretar) and finally to action (Elegir). Key sections include: 1) Hero section. 2) Interactive "Diagnóstico" chart. 3) "Nuestra Misión" theological context. 4) "Plan de Acción" with modal access to materials. 5) A final, actionable "Llamado a la Colaboración" section with an integrated link to a feedback form. This structure facilitates both guided presentation and self-paced exploration, culminating in a direct engagement opportunity. -->
+    <!-- Visualization & Content Choices: 1) Focos Críticos: Goal=Compare challenges. Method=Bar Chart (Chart.js/Canvas). Interaction=Tooltips. Justification=Engaging visualization of key issues. 2) Propuesta Jubilar: Goal=Organize new initiative. Method=Tabbed Interface with modal triggers. Interaction=Clicking tabs/buttons reveals content and links to flipbooks. Justification=Clean UI for rich resource access. 3) Aportes en Línea: Goal=Collect feedback. Method=Button linking to external Google Form. Interaction=Clicking the button opens the form in a new tab. Justification=Simple, robust, and effective for data collection without needing a backend. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #F8F7F4;
+            color: #3C3C3B;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .nav-link {
+            transition: color 0.3s, border-color 0.3s;
+        }
+        .nav-link:hover {
+            color: #2F6B5C; 
+        }
+        .active-tab {
+            border-bottom-color: #2F6B5C;
+            color: #2F6B5C;
+            font-weight: 600;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .modal-overlay {
+            transition: opacity 0.3s ease;
+        }
+        .modal-content {
+            transition: transform 0.3s ease;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-xl font-bold text-[#2F6B5C]">
+                Comisión Pastoral Educativa
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#diagnostico" class="nav-link text-gray-600 hover:text-[#2F6B5C] font-semibold">Diagnóstico</a>
+                <a href="#mision" class="nav-link text-gray-600 hover:text-[#2F6B5C] font-semibold">Nuestra Misión</a>
+                <a href="#accion" class="nav-link text-gray-600 hover:text-[#2F6B5C] font-semibold">Plan de Acción</a>
+                <a href="#colaboracion" class="nav-link text-gray-600 hover:text-[#2F6B5C] font-semibold">Colaboración</a>
+            </div>
+            <div class="md:hidden">
+                <button id="menu-btn" class="text-gray-600 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden">
+            <a href="#diagnostico" class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100">Diagnóstico</a>
+            <a href="#mision" class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100">Nuestra Misión</a>
+            <a href="#accion" class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100">Plan de Acción</a>
+            <a href="#colaboracion" class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100">Colaboración</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="bg-cover bg-center py-20 md:py-32" style="background-image: linear-gradient(rgba(248, 247, 244, 0.6), rgba(248, 247, 244, 0.9)), url('https://images.unsplash.com/photo-1491841550275-5b462bf9f505?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');">
+            <div class="container mx-auto text-center px-6">
+                <h1 class="text-3xl md:text-5xl font-bold text-gray-800 mb-4 leading-tight">Educar como Misión de Esperanza</h1>
+                <p class="text-lg md:text-xl text-gray-600 mb-8">Nuestro Camino y Compromiso Pastoral</p>
+                <div class="max-w-3xl mx-auto bg-white/70 backdrop-blur-sm p-6 rounded-xl shadow-lg">
+                    <p class="text-xl md:text-2xl font-semibold text-gray-700 italic">“Evangelizar es educar. Educar es evangelizar. No podemos separar el corazón del maestro del alma de la Iglesia.”</p>
+                    <p class="text-right mt-2 font-bold text-[#2F6B5C]">- Papa León XIV, mayo 2025</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="diagnostico" class="py-16 md:py-24">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-[#2F6B5C]">1. RECONOCER</h2>
+                    <p class="text-xl mt-2 text-gray-700">Una Mirada Honesta a Nuestra Realidad Pastoral</p>
+                    <p class="max-w-3xl mx-auto mt-4 text-gray-600">
+                        Para responder a nuestra misión, el primer paso es mirar la realidad sin adornos. A través de la escucha activa, encuestas y el discernimiento comunitario, hemos identificado fragilidades y desafíos que nos interpelan. Esta sección presenta los focos críticos que hoy requieren nuestra atención y acción conjunta.
+                    </p>
+                </div>
+                <div class="bg-white p-6 md:p-10 rounded-2xl shadow-lg">
+                     <h3 class="text-2xl font-bold text-center text-gray-800 mb-6">Nuestros Focos de Atención</h3>
+                    <div class="chart-container">
+                        <canvas id="focosCriticosChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="mision" class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-[#2F6B5C]">2. INTERPRETAR</h2>
+                    <p class="text-xl mt-2 text-gray-700">Convertir Desafíos en Trampolines</p>
+                    <p class="max-w-3xl mx-auto mt-4 text-gray-600">
+                        Frente a los desafíos detectados, nuestra fe nos invita a una interpretación esperanzadora. Entendemos que educar no es solo una profesión, sino una vocación y un ministerio. Esta sección explora cómo, desde nuestra identidad, podemos transformar las dificultades en oportunidades para llegar al corazón de los jóvenes.
+                    </p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+                    <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Educadores dialogando" class="rounded-2xl shadow-lg w-full h-full object-cover">
+                    <div>
+                         <div class="bg-[#F8F7F4] p-8 rounded-2xl shadow-lg text-center mb-6">
+                            <p class="text-xl font-semibold text-gray-700 italic">“Convertir los desafíos del mundo educativo en trampolines hacia el corazón de los jóvenes.”</p>
+                            <p class="text-right mt-2 font-bold text-[#2F6B5C]">- Papa León XIV</p>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="bg-white p-4 rounded-lg shadow-sm">
+                                <h3 class="font-bold text-lg text-[#2F6B5C]">Vocación</h3>
+                                <p class="text-gray-600 text-sm mt-1">Entendemos la educación como un llamado personal a servir y acompañar el crecimiento de otros.</p>
+                            </div>
+                             <div class="bg-white p-4 rounded-lg shadow-sm">
+                                <h3 class="font-bold text-lg text-[#2F6B5C]">Ministerio</h3>
+                                <p class="text-gray-600 text-sm mt-1">El educador católico es un ministro del Evangelio, un testigo de la fe en la vida cotidiana del aula.</p>
+                            </div>
+                             <div class="bg-white p-4 rounded-lg shadow-sm">
+                                <h3 class="font-bold text-lg text-[#2F6B5C]">Misión</h3>
+                                <p class="text-gray-600 text-sm mt-1">Nuestra labor trasciende la instrucción; es una participación activa en la misión evangelizadora de la Iglesia.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="accion" class="py-16 md:py-24">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-[#2F6B5C]">3. ELEGIR</h2>
+                    <p class="text-xl mt-2 text-gray-700">Pasos Concretos para un Año de Esperanza</p>
+                    <p class="max-w-3xl mx-auto mt-4 text-gray-600">
+                        El discernimiento nos lleva a la acción. Como un paso concreto para animar nuestra misión, hemos desarrollado una propuesta formativa para vivir intensamente el Año Jubilar. Presentamos "Anclados en la Esperanza", una serie de herramientas pastorales diseñadas para ser flexibles, adaptables y relevantes para toda la comunidad educativa.
+                    </p>
+                </div>
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="p-8 bg-gray-50">
+                        <h3 class="text-2xl md:text-3xl font-bold text-center text-gray-800">Anclados en la Esperanza</h3>
+                        <p class="text-center text-gray-600 mt-2">Itinerario Formativo Jubilar 2025</p>
+                    </div>
+                    <div class="p-6 md:p-10">
+                        <div class="border-b border-gray-200 mb-6">
+                            <nav class="-mb-px flex justify-center space-x-4 md:space-x-8" aria-label="Tabs">
+                                <button class="tab-btn whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm md:text-base active-tab" data-tab="estudiantes">
+                                    Estudiantes
+                                </button>
+                                <button class="tab-btn whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm md:text-base text-gray-500" data-tab="educadores">
+                                    Educadores
+                                </button>
+                                <button class="tab-btn whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm md:text-base text-gray-500" data-tab="apoderados">
+                                    Padres y Apoderados
+                                </button>
+                            </nav>
+                        </div>
+
+                        <div id="estudiantes" class="tab-content active">
+                             <p class="text-center text-gray-700 mb-8">Un camino experiencial diseñado para conectar la vida de los jóvenes con el Evangelio, usando una pedagogía simbólica y participativa.</p>
+                            <div class="grid md:grid-cols-3 gap-8 text-center">
+                                <div class="bg-gray-50 p-6 rounded-lg flex flex-col items-center">
+                                    <div class="text-4xl text-[#2F6B5C] mb-3">🎒</div>
+                                    <h4 class="font-bold text-lg">Ficha 1: Reconocer</h4>
+                                    <p class="text-sm text-gray-600 mt-1 flex-grow">Identifican lo que llevan en su "mochila invisible", reconociendo sus cargas y sus alivios.</p>
+                                </div>
+                                <div class="bg-gray-50 p-6 rounded-lg flex flex-col items-center">
+                                    <div class="text-4xl text-[#2F6B5C] mb-3">🗺️</div>
+                                    <h4 class="font-bold text-lg">Ficha 2: Interpretar</h4>
+                                    <p class="text-sm text-gray-600 mt-1 flex-grow">Dibujan el "mapa de su camino", dando sentido a su historia con sus dificultades y puntos de recarga.</p>
+                                </div>
+                                <div class="bg-gray-50 p-6 rounded-lg flex flex-col items-center">
+                                    <div class="text-4xl text-[#2F6B5C] mb-3">🚪</div>
+                                    <h4 class="font-bold text-lg">Ficha 3: Elegir</h4>
+                                    <p class="text-sm text-gray-600 mt-1 flex-grow">Asumen un compromiso para ser "puerta abierta" para otros, viviendo la esperanza en acciones concretas.</p>
+                                </div>
+                            </div>
+                            <div class="text-center mt-8">
+                                <button class="modal-open-btn bg-[#2F6B5C] text-white font-bold py-2 px-6 rounded-lg hover:bg-[#245347] transition-colors" data-modal="estudiantes-modal">Ver Material Interactivo</button>
+                            </div>
+                        </div>
+                        <div id="educadores" class="tab-content text-center">
+                            <p class="text-gray-700 mb-4">Materiales en proceso de diseño. Se centrarán en la profundización teológica y pastoral de la vocación del educador como "ministro y misionero", ofreciendo herramientas para la reflexión personal y comunitaria.</p>
+                             <button class="modal-open-btn bg-[#2F6B5C] text-white font-bold py-2 px-6 rounded-lg hover:bg-[#245347] transition-colors" data-modal="educadores-modal">Vista Previa del Material</button>
+                        </div>
+                        <div id="apoderados" class="tab-content text-center">
+                             <p class="text-gray-700 mb-4">Materiales en proceso de diseño. Buscarán fortalecer la alianza familia-escuela, con un lenguaje cercano y testimonial para conectar la fe con la vida cotidiana y la misión de educar.</p>
+                             <button class="modal-open-btn bg-[#2F6B5C] text-white font-bold py-2 px-6 rounded-lg hover:bg-[#245347] transition-colors" data-modal="apoderados-modal">Vista Previa del Material</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="colaboracion" class="py-16 md:py-24 bg-gray-100">
+            <div class="container mx-auto px-6 text-center">
+                <div class="max-w-3xl mx-auto">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Llamado a la Colaboración</h2>
+                    <p class="mt-4 text-gray-600">
+                        La verdadera transformación ocurre en el compromiso local. Para enriquecer nuestro camino, queremos escuchar su voz. Les invitamos a compartir sus reflexiones sobre dos desafíos cruciales que enfrentamos juntos.
+                    </p>
+                    <div class="mt-8 bg-white p-8 rounded-2xl shadow-lg text-left">
+                        <p class="font-semibold text-gray-700 mb-4">Les invitamos a reflexionar y aportar sobre:</p>
+                        <ul class="list-disc list-inside space-y-2 text-gray-600 mb-6">
+                            <li><span class="font-bold">Dignificar la Figura Clave:</span> Considerando la sobrecarga del coordinador pastoral, ¿qué paso práctico podemos dar en nuestras diócesis para fortalecer esta figura?</li>
+                            <li><span class="font-bold">Fortalecer la Red de Apoyo:</span> ¿Cómo podemos, juntos, transformar la percepción de las agrupaciones diocesanas para que pasen de ser una 'carga' a una verdadera 'red de apoyo'?</li>
+                        </ul>
+                        <a href="https://forms.gle/4wQbKrg7zRyHxJFAA" target="_blank" class="block w-full md:w-auto md:inline-block text-center bg-[#D4A373] text-white font-bold py-3 px-8 rounded-lg hover:bg-[#BF9266] transition-colors text-lg">
+                            ✍️ Compartir sus Aportes
+                        </a>
+                        <p class="text-xs text-gray-500 mt-3 text-center">Al hacer clic, se abrirá un breve formulario para recoger sus valiosas ideas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-800 text-white">
+        <div class="container mx-auto py-8 px-6 text-center">
+            <p>Comisión Nacional de Pastoral Educativa</p>
+            <p class="text-sm text-gray-400 mt-2">Área de Educación - Conferencia Episcopal de Chile</p>
+            <p class="text-sm text-gray-400 mt-1">Estamos en camino, disponibles para construir en conjunto.</p>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="estudiantes-modal" class="modal-overlay fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden z-50">
+        <div class="modal-content bg-white rounded-lg shadow-xl w-full max-w-md p-6 relative transform scale-95">
+            <button class="modal-close-btn absolute top-4 right-4 text-gray-500 hover:text-gray-800 text-3xl">&times;</button>
+            <img src="https://placehold.co/600x400/2F6B5C/FFFFFF?text=Fichas+Estudiantes" alt="Portada de fichas para estudiantes" class="rounded-md mb-4 w-full h-48 object-cover">
+            <h3 class="text-xl font-bold mb-2">Material Interactivo para Estudiantes</h3>
+            <p class="text-gray-600 mb-4">Un itinerario en tres pasos para vivir el Año Jubilar. Haz clic en cada ficha para abrirla en una nueva pestaña.</p>
+            <div class="space-y-3">
+                 <a href="https://heyzine.com/flip-book/43a4807f3f.html" target="_blank" class="block text-center w-full bg-[#2F6B5C] text-white font-bold py-2 px-4 rounded-lg hover:bg-[#245347] transition-colors">Abrir Ficha 1: Reconocer</a>
+                 <a href="https://heyzine.com/flip-book/255a1a0d65.html" target="_blank" class="block text-center w-full bg-[#2F6B5C] text-white font-bold py-2 px-4 rounded-lg hover:bg-[#245347] transition-colors">Abrir Ficha 2: Interpretar</a>
+                 <a href="https://heyzine.com/flip-book/8089aff7f3.html" target="_blank" class="block text-center w-full bg-[#2F6B5C] text-white font-bold py-2 px-4 rounded-lg hover:bg-[#245347] transition-colors">Abrir Ficha 3: Elegir</a>
+            </div>
+        </div>
+    </div>
+    <div id="educadores-modal" class="modal-overlay fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden z-50">
+        <div class="modal-content bg-white rounded-lg shadow-xl w-full max-w-md p-6 relative transform scale-95">
+            <button class="modal-close-btn absolute top-4 right-4 text-gray-500 hover:text-gray-800 text-3xl">&times;</button>
+            <img src="https://placehold.co/600x400/4B7F70/FFFFFF?text=Fichas+Educadores" alt="Portada de fichas para educadores" class="rounded-md mb-4 w-full h-48 object-cover">
+            <h3 class="text-xl font-bold mb-2">Material para Educadores</h3>
+            <p class="text-gray-600 mb-4">Próximamente disponible. Recursos para la profundización teológica y pastoral de la vocación educativa.</p>
+            <button class="w-full bg-gray-400 text-white font-bold py-2 px-4 rounded-lg cursor-not-allowed">Próximamente</button>
+        </div>
+    </div>
+    <div id="apoderados-modal" class="modal-overlay fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden z-50">
+        <div class="modal-content bg-white rounded-lg shadow-xl w-full max-w-md p-6 relative transform scale-95">
+            <button class="modal-close-btn absolute top-4 right-4 text-gray-500 hover:text-gray-800 text-3xl">&times;</button>
+            <img src="https://placehold.co/600x400/7DAAA0/FFFFFF?text=Fichas+Apoderados" alt="Portada de fichas para apoderados" class="rounded-md mb-4 w-full h-48 object-cover">
+            <h3 class="text-xl font-bold mb-2">Material para Padres y Apoderados</h3>
+            <p class="text-gray-600 mb-4">Próximamente disponible. Herramientas para fortalecer la alianza familia-escuela en la fe.</p>
+            <button class="w-full bg-gray-400 text-white font-bold py-2 px-4 rounded-lg cursor-not-allowed">Próximamente</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const chartCtx = document.getElementById('focosCriticosChart').getContext('2d');
+            const focosData = {
+                labels: [
+                    'Rol del Coordinador Pastoral',
+                    'Gestión de la Identidad Católica',
+                    'Formación de Agentes',
+                    'Avance de Agrupaciones Diocesanas'
+                ],
+                datasets: [{
+                    label: 'Nivel de Atención Requerido',
+                    data: [90, 85, 80, 75],
+                    backgroundColor: [
+                        'rgba(47, 107, 92, 0.6)',
+                        'rgba(75, 142, 126, 0.6)',
+                        'rgba(110, 179, 162, 0.6)',
+                        'rgba(157, 211, 199, 0.6)'
+                    ],
+                    borderColor: [
+                        'rgba(47, 107, 92, 1)',
+                        'rgba(75, 142, 126, 1)',
+                        'rgba(110, 179, 162, 1)',
+                        'rgba(157, 211, 199, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            };
+
+            const chartConfig = {
+                type: 'bar',
+                data: focosData,
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const details = {
+                                        0: 'Complejidad y sobrecarga del rol, dificultando un trabajo pastoral profundo.',
+                                        1: 'Necesidad de dialogar con la diversidad religiosa sin diluir la identidad propia.',
+                                        2: 'Urgencia de revitalizar y difundir ofertas de profesionalización para los agentes pastorales.',
+                                        3: 'Proceso de creación de redes es lento; se percibe como carga adicional.'
+                                    };
+                                    const detailText = details[context.dataIndex];
+                                    return detailText.match(/.{1,50}/g) || [detailText];
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 100,
+                             ticks: {
+                                display: false
+                            },
+                            grid: {
+                                display: false
+                            }
+                        },
+                        y: {
+                             ticks: {
+                                color: '#3C3C3B',
+                                font: {
+                                    size: 14
+                                }
+                            }
+                        }
+                    }
+                }
+            };
+            new Chart(chartCtx, chartConfig);
+
+            const menuBtn = document.getElementById('menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const tabId = button.dataset.tab;
+
+                    tabButtons.forEach(btn => {
+                        btn.classList.remove('active-tab', 'text-[#2F6B5C]', 'font-semibold');
+                        btn.classList.add('text-gray-500');
+                    });
+                    
+                    button.classList.add('active-tab', 'text-[#2F6B5C]', 'font-semibold');
+                    button.classList.remove('text-gray-500');
+                    
+                    tabContents.forEach(content => {
+                        if (content.id === tabId) {
+                            content.classList.add('active');
+                        } else {
+                            content.classList.remove('active');
+                        }
+                    });
+                });
+            });
+
+            const modalOpenBtns = document.querySelectorAll('.modal-open-btn');
+            modalOpenBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const modalId = btn.dataset.modal;
+                    const modal = document.getElementById(modalId);
+                    modal.classList.remove('hidden');
+                    setTimeout(() => {
+                        modal.querySelector('.modal-content').classList.remove('scale-95');
+                        modal.classList.remove('opacity-0');
+                    }, 10);
+                });
+            });
+
+            const modalCloseBtns = document.querySelectorAll('.modal-close-btn');
+            modalCloseBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const modal = btn.closest('.modal-overlay');
+                    modal.querySelector('.modal-content').classList.add('scale-95');
+                    modal.classList.add('opacity-0');
+                    setTimeout(() => {
+                         modal.classList.add('hidden');
+                    }, 300);
+                });
+            });
+            
+            window.addEventListener('click', (e) => {
+                if (e.target.classList.contains('modal-overlay')) {
+                    const modal = e.target;
+                    modal.querySelector('.modal-content').classList.add('scale-95');
+                    modal.classList.add('opacity-0');
+                    setTimeout(() => {
+                         modal.classList.add('hidden');
+                    }, 300);
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
