@@ -1,431 +1,2437 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pastoral Educativa: Misión de Esperanza</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
-    <!-- Chosen Palette: Warm Neutral Harmony -->
-    <!-- Application Structure Plan: A single-page dashboard structure with a sticky top navigation bar. The flow guides the user from diagnosis (Reconocer) to framework (Interpretar) and finally to action (Elegir). Key sections include: 1) Hero section. 2) Interactive "Diagnóstico" chart. 3) "Nuestra Misión" theological context. 4) "Plan de Acción" with modal access to materials. 5) A final, actionable "Llamado a la Colaboración" section with an integrated link to a feedback form. This structure facilitates both guided presentation and self-paced exploration, culminating in a direct engagement opportunity. -->
-    <!-- Visualization & Content Choices: 1) Focos Críticos: Goal=Compare challenges. Method=Bar Chart (Chart.js/Canvas). Interaction=Tooltips. Justification=Engaging visualization of key issues. 2) Propuesta Jubilar: Goal=Organize new initiative. Method=Tabbed Interface with modal triggers. Interaction=Clicking tabs/buttons reveals content and links to flipbooks. Justification=Clean UI for rich resource access. 3) Aportes en Línea: Goal=Collect feedback. Method=Button linking to external Google Form. Interaction=Clicking the button opens the form in a new tab. Justification=Simple, robust, and effective for data collection without needing a backend. -->
-    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
-    <style>
-        body {
-            font-family: 'Montserrat', sans-serif;
-            background-color: #F8F7F4;
-            color: #3C3C3B;
-        }
-        .chart-container {
-            position: relative;
-            width: 100%;
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
-            height: 300px;
-            max-height: 400px;
-        }
-        @media (min-width: 768px) {
-            .chart-container {
-                height: 400px;
-            }
-        }
-        .nav-link {
-            transition: color 0.3s, border-color 0.3s;
-        }
-        .nav-link:hover {
-            color: #2F6B5C; 
-        }
-        .active-tab {
-            border-bottom-color: #2F6B5C;
-            color: #2F6B5C;
-            font-weight: 600;
-        }
-        .tab-content {
-            display: none;
-        }
-        .tab-content.active {
-            display: block;
-        }
-        .modal-overlay {
-            transition: opacity 0.3s ease;
-        }
-        .modal-content {
-            transition: transform 0.3s ease;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jornada de Cierre 2026 - Comisión Nacional de Pastoral Educativa (CECh)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --primary-light: #2b548a;
+      --secondary: #b45309;
+      --secondary-bg: #fef3c7;
+      --accent: #0f766e;
+      --accent-bg: #ccfbf1;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Lora', Georgia, serif;
+    }
+
+    /* Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.5rem;
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .nav-brand {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-badge {
+      background: var(--primary);
+      color: #fff;
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      letter-spacing: 0.03em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.15rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* Hero Section */
+    header.hero {
+      background: linear-gradient(135deg, #162e4d 0%, #244a7a 100%);
+      color: #ffffff;
+      padding: 4rem 1.5rem 3.5rem;
+    }
+
+    .hero-grid {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+      letter-spacing: 0.02em;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 3.6vw, 2.8rem);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.92rem;
+      color: #dbeafe;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-meta span {
+      background: rgba(15, 23, 42, 0.25);
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+    }
+
+    .mission-box {
+      background: rgba(255, 255, 255, 0.08);
+      border-left: 4px solid #f59e0b;
+      padding: 1.15rem 1.35rem;
+      border-radius: 0 12px 12px 0;
+      font-size: 0.95rem;
+      color: #f1f5f9;
+    }
+
+    .mission-box strong {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #fcd34d;
+      margin-bottom: 0.35rem;
+    }
+
+    .anthem-card {
+      background: #ffffff;
+      color: var(--text);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.3);
+    }
+
+    .anthem-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.75rem;
+    }
+
+    .anthem-header h3 {
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+
+    .anthem-header span {
+      font-size: 0.78rem;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #0f172a;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .anthem-footer {
+      margin-top: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      align-items: center;
+      text-align: center;
+    }
+
+    .anthem-quote {
+      font-style: italic;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+    }
+
+    section.card-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .section-header {
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .section-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.65rem;
+      color: var(--primary);
+    }
+
+    /* Objective Banner */
+    .objective-banner {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .objective-banner h3 {
+      font-size: 1rem;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+
+    /* Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 135px 1fr;
+      gap: 1.25rem;
+      padding: 1rem 1.25rem;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      transition: transform 0.15s, border-color 0.15s;
+    }
+
+    .timeline-item:hover {
+      border-color: #cbd5e1;
+    }
+
+    .timeline-item.highlight {
+      background: #fffbeb;
+      border-color: #fde68a;
+    }
+
+    @media (max-width: 640px) {
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 0.4rem;
+      }
+    }
+
+    .time-badge {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.92rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timeline-content h4 {
+      font-size: 1.02rem;
+      color: #0f172a;
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-content p {
+      font-size: 0.9rem;
+      color: #475569;
+    }
+
+    /* Para No Olvidar Box */
+    .no-olvidar-box {
+      margin-top: 1.75rem;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 10px;
+      padding: 1.15rem 1.35rem;
+    }
+
+    .no-olvidar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.45rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .no-olvidar-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #92400e;
+    }
+
+    .no-olvidar-hint {
+      font-size: 0.76rem;
+      color: #b45309;
+    }
+
+    .no-olvidar-box textarea {
+      background: #ffffff;
+      border: 1px solid #fcd34d;
+      font-size: 0.88rem;
+      color: #1e293b;
+    }
+
+    .no-olvidar-box textarea:focus {
+      border-color: #d97706;
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.14);
+    }
+
+    /* Bloque 1 / 3 Panel */
+    .b1-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 820px) {
+      .b1-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .b1-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .b1-card h3 {
+      color: var(--primary);
+      font-size: 1.18rem;
+    }
+
+    .axes-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .axis-badge {
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .question-item {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--secondary);
+      border-radius: 8px;
+      padding: 0.75rem 0.95rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    .resource-item {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 0.95rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    /* Bloque 2 Evaluation & Document */
+    .eval-panel {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .eval-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .eval-header h3 {
+      color: var(--primary);
+      font-size: 1.2rem;
+    }
+
+    .eval-actions-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .meta-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: #e2e8f0;
+      color: #334155;
+      padding: 0.1rem 0.45rem;
+      border-radius: 4px;
+      margin-left: 0.3rem;
+    }
+
+    .meta-tag.active {
+      background: var(--accent-bg);
+      color: var(--accent);
+    }
+
+    .eval-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 1.25rem;
+    }
+
+    .eval-table th {
+      background: #e2e8f0;
+      color: #1e293b;
+      text-align: left;
+      padding: 0.7rem 0.9rem;
+      font-weight: 600;
+    }
+
+    .eval-table td {
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .level-select {
+      padding: 0.4rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: #fffbeb;
+    }
+
+    .eval-notes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    @media (max-width: 820px) {
+      .eval-notes-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .doc-closure-card {
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 1.5rem;
+      background: #fffbeb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .doc-closure-card h3 {
+      color: var(--primary);
+      font-size: 1.15rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .doc-links-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.2rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-light);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: #ffffff;
+    }
+
+    .btn-secondary:hover {
+      background: #92400e;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-accent:hover {
+      background: #115e59;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--primary);
+      border-color: #cbd5e1;
+    }
+
+    .btn-outline:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-sm {
+      padding: 0.45rem 0.85rem;
+      font-size: 0.82rem;
+    }
+
+    /* Bloque 3 Interactive Board */
+    .dream-form-box {
+      background: #f1f5f9;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.75rem;
+      border: 1px solid #cbd5e1;
+    }
+
+    .dream-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 720px) {
+      .dream-form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .form-group label {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    input[type="text"], input[type="url"], select, textarea {
+      width: 100%;
+      padding: 0.6rem 0.85rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    input[type="text"]:focus, input[type="url"]:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.12);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+      align-items: center;
+    }
+
+    .filter-chip {
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #475569;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .dreams-wall {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .dream-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 1.1rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .dream-card[data-cat="Acompañamiento diocesano"] { border-top-color: #0284c7; }
+    .dream-card[data-cat="Liderazgo y formación"] { border-top-color: #b45309; }
+    .dream-card[data-cat="Incidencia y diálogo"] { border-top-color: #0f766e; }
+    .dream-card[data-cat="Comunicación y redes"] { border-top-color: #7c3aed; }
+
+    .dream-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .cat-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .delete-btn {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 0.85rem;
+      padding: 0.15rem 0.4rem;
+    }
+
+    .delete-btn:hover {
+      color: #dc2626;
+    }
+
+    .dream-text {
+      font-size: 0.9rem;
+      color: #1e293b;
+    }
+
+    .dream-text strong {
+      color: var(--primary);
+      font-weight: 600;
+      display: block;
+      font-size: 0.78rem;
+      margin-top: 0.4rem;
+    }
+
+    .dream-author {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      border-top: 1px dashed var(--border);
+      padding-top: 0.5rem;
+      text-align: right;
+    }
+
+    /* Editable Matrix Table */
+    .table-responsive {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table.matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 780px;
+    }
+
+    table.matrix-table th {
+      background: var(--primary);
+      color: #ffffff;
+      text-align: left;
+      padding: 0.85rem 1rem;
+      font-weight: 600;
+    }
+
+    table.matrix-table td {
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      background: #ffffff;
+    }
+
+    table.matrix-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .cell-edit {
+      width: 100%;
+      padding: 0.45rem 0.6rem;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      color: #1e293b;
+      background: rgba(255, 255, 255, 0.85);
+      resize: vertical;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .cell-edit:hover {
+      border-color: #cbd5e1;
+      background: #ffffff;
+    }
+
+    .cell-edit:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(30, 58, 95, 0.1);
+    }
+
+    .cell-edit.resp {
+      background: #fffbeb;
+      border-color: #fde68a;
+    }
+
+    .cell-edit.resp:focus {
+      background: #ffffff;
+      border-color: var(--secondary);
+    }
+
+    .row-del-btn {
+      background: none;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 0.8rem;
+      padding: 0.3rem 0.55rem;
+      transition: all 0.15s;
+    }
+
+    .row-del-btn:hover {
+      color: #dc2626;
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+
+    /* Misa Inaugural 2027 Panel */
+    .misa-panel {
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .misa-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .misa-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.15rem;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 780px) {
+      .misa-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Closing Bitacora */
+    .bitacora-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .export-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+      align-items: center;
+    }
+
+    .status-toast {
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: 0.86rem;
+    }
+
+    footer strong {
+      color: #ffffff;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    /* Validation Modal & Slides Deck */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.7);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      max-width: 820px;
+      width: 100%;
+      border-radius: 14px;
+      padding: 1.75rem;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.85rem;
+      margin-bottom: 1.25rem;
+      gap: 1rem;
+    }
+
+    .slide-viewer {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 2rem;
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-top: 5px solid #d97706;
+    }
+
+    .slide-kicker {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #fbbf24;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .slide-title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.45rem;
+      color: #ffffff;
+      margin-bottom: 1rem;
+    }
+
+    .slide-body {
+      font-size: 0.94rem;
+      color: #e2e8f0;
+      line-height: 1.65;
+    }
+
+    .slide-body ul {
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .slide-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .slide-counter {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    .external-link-box {
+      margin-top: 1.25rem;
+      padding: 1rem 1.25rem;
+      background: #f1f5f9;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    /* Dedicated Print View 1: Synthetic Program Only (Time + Activity) */
+    body.printing-program header.hero,
+    body.printing-program nav,
+    body.printing-program .objective-banner,
+    body.printing-program .timeline-content p,
+    body.printing-program #bloque1,
+    body.printing-program #bloque2,
+    body.printing-program #bloque3,
+    body.printing-program #bitacora,
+    body.printing-program footer,
+    body.printing-program .print-hide,
+    body.printing-program .no-olvidar-box {
+      display: none !important;
+    }
+
+    body.printing-program main {
+      padding: 0;
+      max-width: 100%;
+    }
+
+    body.printing-program #programa {
+      box-shadow: none;
+      border: none;
+      padding: 0.5rem;
+    }
+
+    body.printing-program .timeline {
+      gap: 0.35rem;
+    }
+
+    body.printing-program .timeline-item {
+      padding: 0.45rem 0.75rem;
+      grid-template-columns: 130px 1fr;
+      background: #ffffff !important;
+      border: 1px solid #cbd5e1;
+    }
+
+    body.printing-program .timeline-content h4 {
+      margin-bottom: 0;
+      font-size: 0.95rem;
+    }
+
+    /* Dedicated Print View 2: Evaluation PDF */
+    body.printing-eval header.hero,
+    body.printing-eval nav,
+    body.printing-eval #programa,
+    body.printing-eval #bloque1,
+    body.printing-eval .doc-closure-card,
+    body.printing-eval #bloque3,
+    body.printing-eval #bitacora,
+    body.printing-eval footer,
+    body.printing-eval .eval-actions-top,
+    body.printing-eval .no-olvidar-box {
+      display: none !important;
+    }
+
+    body.printing-eval main {
+      padding: 0;
+      max-width: 100%;
+    }
+
+    body.printing-eval #bloque2 {
+      box-shadow: none;
+      border: none;
+      padding: 0.5rem;
+    }
+
+    @media print {
+      nav, .dream-form-box, .filter-bar, .export-actions, .delete-btn, .anthem-card, .row-del-btn, .matrix-actions {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+      }
+      section.card-section {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        break-inside: avoid;
+      }
+    }
+  </style>
 </head>
-<body class="antialiased">
+<body>
 
-    <header class="bg-white shadow-md sticky top-0 z-50">
-        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <div class="text-xl font-bold text-[#2F6B5C]">
-                Comisión Pastoral Educativa
-            </div>
-            <div class="hidden md:flex space-x-8">
-                <a href="#diagnostico" class="nav-link text-gray-600 hover:text-[#2F6B5C] font-semibold">Diagnóstico</a>
-                <a href="#mision" class="nav-link text-gray-600 hover:text-[#2F6B5C] font-semibold">Nuestra Misión</a>
-                <a href="#accion" class="nav-link text-gray-600 hover:text-[#2F6B5C] font-semibold">Plan de Acción</a>
-                <a href="#colaboracion" class="nav-link text-gray-600 hover:text-[#2F6B5C] font-semibold">Colaboración</a>
-            </div>
-            <div class="md:hidden">
-                <button id="menu-btn" class="text-gray-600 focus:outline-none">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
-                </button>
-            </div>
-        </nav>
-        <div id="mobile-menu" class="hidden md:hidden">
-            <a href="#diagnostico" class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100">Diagnóstico</a>
-            <a href="#mision" class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100">Nuestra Misión</a>
-            <a href="#accion" class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100">Plan de Acción</a>
-            <a href="#colaboracion" class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100">Colaboración</a>
-        </div>
-    </header>
-
-    <main>
-        <section id="hero" class="bg-cover bg-center py-20 md:py-32" style="background-image: linear-gradient(rgba(248, 247, 244, 0.6), rgba(248, 247, 244, 0.9)), url('https://images.unsplash.com/photo-1491841550275-5b462bf9f505?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');">
-            <div class="container mx-auto text-center px-6">
-                <h1 class="text-3xl md:text-5xl font-bold text-gray-800 mb-4 leading-tight">Educar como Misión de Esperanza</h1>
-                <p class="text-lg md:text-xl text-gray-600 mb-8">Nuestro Camino y Compromiso Pastoral</p>
-                <div class="max-w-3xl mx-auto bg-white/70 backdrop-blur-sm p-6 rounded-xl shadow-lg">
-                    <p class="text-xl md:text-2xl font-semibold text-gray-700 italic">“Evangelizar es educar. Educar es evangelizar. No podemos separar el corazón del maestro del alma de la Iglesia.”</p>
-                    <p class="text-right mt-2 font-bold text-[#2F6B5C]">- Papa León XIV, mayo 2025</p>
-                </div>
-            </div>
-        </section>
-
-        <section id="diagnostico" class="py-16 md:py-24">
-            <div class="container mx-auto px-6">
-                <div class="text-center mb-12">
-                    <h2 class="text-3xl md:text-4xl font-bold text-[#2F6B5C]">1. RECONOCER</h2>
-                    <p class="text-xl mt-2 text-gray-700">Una Mirada Honesta a Nuestra Realidad Pastoral</p>
-                    <p class="max-w-3xl mx-auto mt-4 text-gray-600">
-                        Para responder a nuestra misión, el primer paso es mirar la realidad sin adornos. A través de la escucha activa, encuestas y el discernimiento comunitario, hemos identificado fragilidades y desafíos que nos interpelan. Esta sección presenta los focos críticos que hoy requieren nuestra atención y acción conjunta.
-                    </p>
-                </div>
-                <div class="bg-white p-6 md:p-10 rounded-2xl shadow-lg">
-                     <h3 class="text-2xl font-bold text-center text-gray-800 mb-6">Nuestros Focos de Atención</h3>
-                    <div class="chart-container">
-                        <canvas id="focosCriticosChart"></canvas>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="mision" class="py-16 md:py-24 bg-white">
-            <div class="container mx-auto px-6">
-                <div class="text-center mb-12">
-                    <h2 class="text-3xl md:text-4xl font-bold text-[#2F6B5C]">2. INTERPRETAR</h2>
-                    <p class="text-xl mt-2 text-gray-700">Convertir Desafíos en Trampolines</p>
-                    <p class="max-w-3xl mx-auto mt-4 text-gray-600">
-                        Frente a los desafíos detectados, nuestra fe nos invita a una interpretación esperanzadora. Entendemos que educar no es solo una profesión, sino una vocación y un ministerio. Esta sección explora cómo, desde nuestra identidad, podemos transformar las dificultades en oportunidades para llegar al corazón de los jóvenes.
-                    </p>
-                </div>
-                <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
-                    <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Educadores dialogando" class="rounded-2xl shadow-lg w-full h-full object-cover">
-                    <div>
-                         <div class="bg-[#F8F7F4] p-8 rounded-2xl shadow-lg text-center mb-6">
-                            <p class="text-xl font-semibold text-gray-700 italic">“Convertir los desafíos del mundo educativo en trampolines hacia el corazón de los jóvenes.”</p>
-                            <p class="text-right mt-2 font-bold text-[#2F6B5C]">- Papa León XIV</p>
-                        </div>
-                        <div class="space-y-4">
-                            <div class="bg-white p-4 rounded-lg shadow-sm">
-                                <h3 class="font-bold text-lg text-[#2F6B5C]">Vocación</h3>
-                                <p class="text-gray-600 text-sm mt-1">Entendemos la educación como un llamado personal a servir y acompañar el crecimiento de otros.</p>
-                            </div>
-                             <div class="bg-white p-4 rounded-lg shadow-sm">
-                                <h3 class="font-bold text-lg text-[#2F6B5C]">Ministerio</h3>
-                                <p class="text-gray-600 text-sm mt-1">El educador católico es un ministro del Evangelio, un testigo de la fe en la vida cotidiana del aula.</p>
-                            </div>
-                             <div class="bg-white p-4 rounded-lg shadow-sm">
-                                <h3 class="font-bold text-lg text-[#2F6B5C]">Misión</h3>
-                                <p class="text-gray-600 text-sm mt-1">Nuestra labor trasciende la instrucción; es una participación activa en la misión evangelizadora de la Iglesia.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        
-        <section id="accion" class="py-16 md:py-24">
-            <div class="container mx-auto px-6">
-                <div class="text-center mb-12">
-                    <h2 class="text-3xl md:text-4xl font-bold text-[#2F6B5C]">3. ELEGIR</h2>
-                    <p class="text-xl mt-2 text-gray-700">Pasos Concretos para un Año de Esperanza</p>
-                    <p class="max-w-3xl mx-auto mt-4 text-gray-600">
-                        El discernimiento nos lleva a la acción. Como un paso concreto para animar nuestra misión, hemos desarrollado una propuesta formativa para vivir intensamente el Año Jubilar. Presentamos "Anclados en la Esperanza", una serie de herramientas pastorales diseñadas para ser flexibles, adaptables y relevantes para toda la comunidad educativa.
-                    </p>
-                </div>
-                <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
-                    <div class="p-8 bg-gray-50">
-                        <h3 class="text-2xl md:text-3xl font-bold text-center text-gray-800">Anclados en la Esperanza</h3>
-                        <p class="text-center text-gray-600 mt-2">Itinerario Formativo Jubilar 2025</p>
-                    </div>
-                    <div class="p-6 md:p-10">
-                        <div class="border-b border-gray-200 mb-6">
-                            <nav class="-mb-px flex justify-center space-x-4 md:space-x-8" aria-label="Tabs">
-                                <button class="tab-btn whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm md:text-base active-tab" data-tab="estudiantes">
-                                    Estudiantes
-                                </button>
-                                <button class="tab-btn whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm md:text-base text-gray-500" data-tab="educadores">
-                                    Educadores
-                                </button>
-                                <button class="tab-btn whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm md:text-base text-gray-500" data-tab="apoderados">
-                                    Padres y Apoderados
-                                </button>
-                            </nav>
-                        </div>
-
-                        <div id="estudiantes" class="tab-content active">
-                             <p class="text-center text-gray-700 mb-8">Un camino experiencial diseñado para conectar la vida de los jóvenes con el Evangelio, usando una pedagogía simbólica y participativa.</p>
-                            <div class="grid md:grid-cols-3 gap-8 text-center">
-                                <div class="bg-gray-50 p-6 rounded-lg flex flex-col items-center">
-                                    <div class="text-4xl text-[#2F6B5C] mb-3">🎒</div>
-                                    <h4 class="font-bold text-lg">Ficha 1: Reconocer</h4>
-                                    <p class="text-sm text-gray-600 mt-1 flex-grow">Identifican lo que llevan en su "mochila invisible", reconociendo sus cargas y sus alivios.</p>
-                                </div>
-                                <div class="bg-gray-50 p-6 rounded-lg flex flex-col items-center">
-                                    <div class="text-4xl text-[#2F6B5C] mb-3">🗺️</div>
-                                    <h4 class="font-bold text-lg">Ficha 2: Interpretar</h4>
-                                    <p class="text-sm text-gray-600 mt-1 flex-grow">Dibujan el "mapa de su camino", dando sentido a su historia con sus dificultades y puntos de recarga.</p>
-                                </div>
-                                <div class="bg-gray-50 p-6 rounded-lg flex flex-col items-center">
-                                    <div class="text-4xl text-[#2F6B5C] mb-3">🚪</div>
-                                    <h4 class="font-bold text-lg">Ficha 3: Elegir</h4>
-                                    <p class="text-sm text-gray-600 mt-1 flex-grow">Asumen un compromiso para ser "puerta abierta" para otros, viviendo la esperanza en acciones concretas.</p>
-                                </div>
-                            </div>
-                            <div class="text-center mt-8">
-                                <button class="modal-open-btn bg-[#2F6B5C] text-white font-bold py-2 px-6 rounded-lg hover:bg-[#245347] transition-colors" data-modal="estudiantes-modal">Ver Material Interactivo</button>
-                            </div>
-                        </div>
-                        <div id="educadores" class="tab-content text-center">
-                            <p class="text-gray-700 mb-4">Materiales en proceso de diseño. Se centrarán en la profundización teológica y pastoral de la vocación del educador como "ministro y misionero", ofreciendo herramientas para la reflexión personal y comunitaria.</p>
-                             <button class="modal-open-btn bg-[#2F6B5C] text-white font-bold py-2 px-6 rounded-lg hover:bg-[#245347] transition-colors" data-modal="educadores-modal">Vista Previa del Material</button>
-                        </div>
-                        <div id="apoderados" class="tab-content text-center">
-                             <p class="text-gray-700 mb-4">Materiales en proceso de diseño. Buscarán fortalecer la alianza familia-escuela, con un lenguaje cercano y testimonial para conectar la fe con la vida cotidiana y la misión de educar.</p>
-                             <button class="modal-open-btn bg-[#2F6B5C] text-white font-bold py-2 px-6 rounded-lg hover:bg-[#245347] transition-colors" data-modal="apoderados-modal">Vista Previa del Material</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="colaboracion" class="py-16 md:py-24 bg-gray-100">
-            <div class="container mx-auto px-6 text-center">
-                <div class="max-w-3xl mx-auto">
-                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Llamado a la Colaboración</h2>
-                    <p class="mt-4 text-gray-600">
-                        La verdadera transformación ocurre en el compromiso local. Para enriquecer nuestro camino, queremos escuchar su voz. Les invitamos a compartir sus reflexiones sobre dos desafíos cruciales que enfrentamos juntos.
-                    </p>
-                    <div class="mt-8 bg-white p-8 rounded-2xl shadow-lg text-left">
-                        <p class="font-semibold text-gray-700 mb-4">Les invitamos a reflexionar y aportar sobre:</p>
-                        <ul class="list-disc list-inside space-y-2 text-gray-600 mb-6">
-                            <li><span class="font-bold">Dignificar la Figura Clave:</span> Considerando la sobrecarga del coordinador pastoral, ¿qué paso práctico podemos dar en nuestras diócesis para fortalecer esta figura?</li>
-                            <li><span class="font-bold">Fortalecer la Red de Apoyo:</span> ¿Cómo podemos, juntos, transformar la percepción de las agrupaciones diocesanas para que pasen de ser una 'carga' a una verdadera 'red de apoyo'?</li>
-                        </ul>
-                        <a href="https://forms.gle/4wQbKrg7zRyHxJFAA" target="_blank" class="block w-full md:w-auto md:inline-block text-center bg-[#D4A373] text-white font-bold py-3 px-8 rounded-lg hover:bg-[#BF9266] transition-colors text-lg">
-                            ✍️ Compartir sus Aportes
-                        </a>
-                        <p class="text-xs text-gray-500 mt-3 text-center">Al hacer clic, se abrirá un breve formulario para recoger sus valiosas ideas.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="bg-gray-800 text-white">
-        <div class="container mx-auto py-8 px-6 text-center">
-            <p>Comisión Nacional de Pastoral Educativa</p>
-            <p class="text-sm text-gray-400 mt-2">Área de Educación - Conferencia Episcopal de Chile</p>
-            <p class="text-sm text-gray-400 mt-1">Estamos en camino, disponibles para construir en conjunto.</p>
-        </div>
-    </footer>
-
-    <!-- Modals -->
-    <div id="estudiantes-modal" class="modal-overlay fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden z-50">
-        <div class="modal-content bg-white rounded-lg shadow-xl w-full max-w-md p-6 relative transform scale-95">
-            <button class="modal-close-btn absolute top-4 right-4 text-gray-500 hover:text-gray-800 text-3xl">&times;</button>
-            <img src="https://placehold.co/600x400/2F6B5C/FFFFFF?text=Fichas+Estudiantes" alt="Portada de fichas para estudiantes" class="rounded-md mb-4 w-full h-48 object-cover">
-            <h3 class="text-xl font-bold mb-2">Material Interactivo para Estudiantes</h3>
-            <p class="text-gray-600 mb-4">Un itinerario en tres pasos para vivir el Año Jubilar. Haz clic en cada ficha para abrirla en una nueva pestaña.</p>
-            <div class="space-y-3">
-                 <a href="https://heyzine.com/flip-book/43a4807f3f.html" target="_blank" class="block text-center w-full bg-[#2F6B5C] text-white font-bold py-2 px-4 rounded-lg hover:bg-[#245347] transition-colors">Abrir Ficha 1: Reconocer</a>
-                 <a href="https://heyzine.com/flip-book/255a1a0d65.html" target="_blank" class="block text-center w-full bg-[#2F6B5C] text-white font-bold py-2 px-4 rounded-lg hover:bg-[#245347] transition-colors">Abrir Ficha 2: Interpretar</a>
-                 <a href="https://heyzine.com/flip-book/8089aff7f3.html" target="_blank" class="block text-center w-full bg-[#2F6B5C] text-white font-bold py-2 px-4 rounded-lg hover:bg-[#245347] transition-colors">Abrir Ficha 3: Elegir</a>
-            </div>
-        </div>
+  <nav>
+    <div class="nav-inner">
+      <div class="nav-brand">
+        <span class="nav-badge">CECh</span>
+        <span>Comisión Nacional de Pastoral Educativa</span>
+      </div>
+      <div class="nav-links">
+        <a href="#programa">Itinerario</a>
+        <a href="#bloque2">1. Cosecha 2026</a>
+        <a href="#bloque3">2. Proyección 2027</a>
+        <a href="#bloque1">3. Óscar Pérez y CIEC</a>
+        <a href="#bitacora">Bitácora</a>
+      </div>
     </div>
-    <div id="educadores-modal" class="modal-overlay fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden z-50">
-        <div class="modal-content bg-white rounded-lg shadow-xl w-full max-w-md p-6 relative transform scale-95">
-            <button class="modal-close-btn absolute top-4 right-4 text-gray-500 hover:text-gray-800 text-3xl">&times;</button>
-            <img src="https://placehold.co/600x400/4B7F70/FFFFFF?text=Fichas+Educadores" alt="Portada de fichas para educadores" class="rounded-md mb-4 w-full h-48 object-cover">
-            <h3 class="text-xl font-bold mb-2">Material para Educadores</h3>
-            <p class="text-gray-600 mb-4">Próximamente disponible. Recursos para la profundización teológica y pastoral de la vocación educativa.</p>
-            <button class="w-full bg-gray-400 text-white font-bold py-2 px-4 rounded-lg cursor-not-allowed">Próximamente</button>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="hero-kicker">Área de Educación · Conferencia Episcopal de Chile</span>
+        <h1>Jornada de Cierre 2026</h1>
+        <div class="hero-meta">
+          <span>Viernes 11 de diciembre de 2026</span>
+          <span>11:30 a 19:00 hrs</span>
+          <span>Comisión Nacional de Pastoral Educativa</span>
         </div>
-    </div>
-    <div id="apoderados-modal" class="modal-overlay fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden z-50">
-        <div class="modal-content bg-white rounded-lg shadow-xl w-full max-w-md p-6 relative transform scale-95">
-            <button class="modal-close-btn absolute top-4 right-4 text-gray-500 hover:text-gray-800 text-3xl">&times;</button>
-            <img src="https://placehold.co/600x400/7DAAA0/FFFFFF?text=Fichas+Apoderados" alt="Portada de fichas para apoderados" class="rounded-md mb-4 w-full h-48 object-cover">
-            <h3 class="text-xl font-bold mb-2">Material para Padres y Apoderados</h3>
-            <p class="text-gray-600 mb-4">Próximamente disponible. Herramientas para fortalecer la alianza familia-escuela en la fe.</p>
-            <button class="w-full bg-gray-400 text-white font-bold py-2 px-4 rounded-lg cursor-not-allowed">Próximamente</button>
+        <div class="mission-box">
+          <strong>Nuestra Misión</strong>
+          Buscamos servir de consulta y discernimiento al Área de Educación de la Conferencia Episcopal de Chile, para que reconociendo la experiencia y los horizontes de la praxis educativa y pastoral, ponga nuestro trabajo al servicio de las Diócesis y a las Comunidades Educativas del país.
         </div>
+      </div>
+
+      <div class="anthem-card">
+        <div class="anthem-header">
+          <h3>Sembradores de Esperanza</h3>
+          <span>Himno de la Comisión</span>
+        </div>
+        <div class="video-wrapper">
+          <iframe
+            src="https://www.youtube.com/embed/_Za7bjlvgOE"
+            title="Sembradores de esperanza - Comisión de Pastoral Educativa"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="anthem-footer">
+          <p class="anthem-quote">
+            "Unidos en la misión de educar, hacemos florecer la vida al caminar."
+          </p>
+          <a href="https://youtu.be/_Za7bjlvgOE" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+            Abrir canción directamente en YouTube
+          </a>
+        </div>
+      </div>
     </div>
+  </header>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const chartCtx = document.getElementById('focosCriticosChart').getContext('2d');
-            const focosData = {
-                labels: [
-                    'Rol del Coordinador Pastoral',
-                    'Gestión de la Identidad Católica',
-                    'Formación de Agentes',
-                    'Avance de Agrupaciones Diocesanas'
-                ],
-                datasets: [{
-                    label: 'Nivel de Atención Requerido',
-                    data: [90, 85, 80, 75],
-                    backgroundColor: [
-                        'rgba(47, 107, 92, 0.6)',
-                        'rgba(75, 142, 126, 0.6)',
-                        'rgba(110, 179, 162, 0.6)',
-                        'rgba(157, 211, 199, 0.6)'
-                    ],
-                    borderColor: [
-                        'rgba(47, 107, 92, 1)',
-                        'rgba(75, 142, 126, 1)',
-                        'rgba(110, 179, 162, 1)',
-                        'rgba(157, 211, 199, 1)'
-                    ],
-                    borderWidth: 1
-                }]
-            };
+  <main>
 
-            const chartConfig = {
-                type: 'bar',
-                data: focosData,
-                options: {
-                    indexAxis: 'y',
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: {
-                            display: false
-                        },
-                        tooltip: {
-                            callbacks: {
-                                label: function(context) {
-                                    const details = {
-                                        0: 'Complejidad y sobrecarga del rol, dificultando un trabajo pastoral profundo.',
-                                        1: 'Necesidad de dialogar con la diversidad religiosa sin diluir la identidad propia.',
-                                        2: 'Urgencia de revitalizar y difundir ofertas de profesionalización para los agentes pastorales.',
-                                        3: 'Proceso de creación de redes es lento; se percibe como carga adicional.'
-                                    };
-                                    const detailText = details[context.dataIndex];
-                                    return detailText.match(/.{1,50}/g) || [detailText];
-                                }
-                            }
-                        }
-                    },
-                    scales: {
-                        x: {
-                            beginAtZero: true,
-                            max: 100,
-                             ticks: {
-                                display: false
-                            },
-                            grid: {
-                                display: false
-                            }
-                        },
-                        y: {
-                             ticks: {
-                                color: '#3C3C3B',
-                                font: {
-                                    size: 14
-                                }
-                            }
-                        }
-                    }
-                }
-            };
-            new Chart(chartCtx, chartConfig);
+    <!-- SECCIÓN 1: OBJETIVO E ITINERARIO -->
+    <section id="programa" class="card-section">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">1. Hoja de Ruta del Encuentro</span>
+          <h2>Itinerario de la Jornada</h2>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.2rem;">Viernes 11 de diciembre de 2026 · Comisión Nacional de Pastoral Educativa (CECh)</p>
+        </div>
+        <button class="btn btn-outline btn-sm print-hide" onclick="printSyntheticProgram()">Imprimir Programa Sintético</button>
+      </div>
 
-            const menuBtn = document.getElementById('menu-btn');
-            const mobileMenu = document.getElementById('mobile-menu');
-            menuBtn.addEventListener('click', () => {
-                mobileMenu.classList.toggle('hidden');
-            });
-            
-            const tabButtons = document.querySelectorAll('.tab-btn');
-            const tabContents = document.querySelectorAll('.tab-content');
+      <div class="objective-banner">
+        <h3>Objetivo del Encuentro</h3>
+        <p>Celebrar el camino recorrido por la Comisión Nacional de Pastoral Educativa durante el año 2026, discernir los desafíos actuales de la educación católica en Chile a la luz del Magisterio y proyectar de manera fraterna y sinodal nuestras prioridades de servicio hacia las diócesis y comunidades educativas para el año 2027.</p>
+      </div>
 
-            tabButtons.forEach(button => {
-                button.addEventListener('click', () => {
-                    const tabId = button.dataset.tab;
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="time-badge">11:30 - 11:45</div>
+          <div class="timeline-content">
+            <h4>Llegada y acogida fraterna</h4>
+            <p>Saludo inicial acompañados por el himno "Sembradores de esperanza", café de bienvenida y acceso digital mediante código QR al sitio web de la jornada.</p>
+          </div>
+        </div>
 
-                    tabButtons.forEach(btn => {
-                        btn.classList.remove('active-tab', 'text-[#2F6B5C]', 'font-semibold');
-                        btn.classList.add('text-gray-500');
-                    });
-                    
-                    button.classList.add('active-tab', 'text-[#2F6B5C]', 'font-semibold');
-                    button.classList.remove('text-gray-500');
-                    
-                    tabContents.forEach(content => {
-                        if (content.id === tabId) {
-                            content.classList.add('active');
-                        } else {
-                            content.classList.remove('active');
-                        }
-                    });
-                });
-            });
+        <div class="timeline-item">
+          <div class="time-badge">11:45 - 12:05</div>
+          <div class="timeline-content">
+            <h4>Oración inicial: Memoria agradecida (20 min)</h4>
+            <p>Liturgia breve en la capilla iniciada con "Sembradores de esperanza". Cada participante coloca un signo de gratitud sobre el mapa de Chile por las comunidades acompañadas este año.</p>
+          </div>
+        </div>
 
-            const modalOpenBtns = document.querySelectorAll('.modal-open-btn');
-            modalOpenBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const modalId = btn.dataset.modal;
-                    const modal = document.getElementById(modalId);
-                    modal.classList.remove('hidden');
-                    setTimeout(() => {
-                        modal.querySelector('.modal-content').classList.remove('scale-95');
-                        modal.classList.remove('opacity-0');
-                    }, 10);
-                });
-            });
+        <div class="timeline-item highlight">
+          <div class="time-badge">12:05 - 13:20</div>
+          <div class="timeline-content">
+            <h4>Bloque 1 (Reconocer): Evaluar y Compartir - Cosecha de nuestras 4 metas 2026 (75 min)</h4>
+            <p>Valoración de los 4 objetivos del Plan Trienal, ronda de cosecha fraterna en círculo único (3 min por persona), síntesis colectiva e hito de cierre y luz verde al documento "Lineamientos generales para el reconocimiento eclesial de la escuela católica en Chile" (Edición oct. 2026).</p>
+          </div>
+        </div>
 
-            const modalCloseBtns = document.querySelectorAll('.modal-close-btn');
-            modalCloseBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const modal = btn.closest('.modal-overlay');
-                    modal.querySelector('.modal-content').classList.add('scale-95');
-                    modal.classList.add('opacity-0');
-                    setTimeout(() => {
-                         modal.classList.add('hidden');
-                    }, 300);
-                });
-            });
-            
-            window.addEventListener('click', (e) => {
-                if (e.target.classList.contains('modal-overlay')) {
-                    const modal = e.target;
-                    modal.querySelector('.modal-content').classList.add('scale-95');
-                    modal.classList.add('opacity-0');
-                    setTimeout(() => {
-                         modal.classList.add('hidden');
-                    }, 300);
-                }
-            });
+        <div class="timeline-item">
+          <div class="time-badge">13:20 - 14:30</div>
+          <div class="timeline-content">
+            <h4>Almuerzo fraterno (70 min)</h4>
+            <p>Mesa compartida y encuentro humano entre los participantes, sin tabla de trabajo ni presentaciones.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item highlight">
+          <div class="time-badge">14:30 - 15:40</div>
+          <div class="timeline-content">
+            <h4>Bloque 2 (Proyectar - Parte A): "La Comisión que soñamos" y Matriz 2027 (70 min)</h4>
+            <p>Trabajo personal breve con la ficha "La Comisión que soñamos", ronda en círculo único, agrupación por afinidad en la pizarra viva y asignación de responsables en la Matriz de Calendarización de Insumos 2027.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="time-badge">15:40 - 16:00</div>
+          <div class="timeline-content">
+            <h4>Pausa activa con sentido y acogida a Óscar Pérez (20 min)</h4>
+            <p>Café de tarde, recorrido libre por espacios significativos del lugar y bienvenida fraterna a Óscar Pérez antes de abrir el diálogo continental.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item highlight">
+          <div class="time-badge">16:00 - 17:05</div>
+          <div class="timeline-content">
+            <h4>Bloque 3 (Interpretar y Proyectar - Parte B): Diálogo con Óscar Pérez y horizonte CIEC 2027 (65 min)</h4>
+            <p>Conversatorio (20 min de exposición y 40 min de diálogo abierto) sobre escenario juvenil, rol de las familias y centralidad de Cristo en clave dialógica, conectando con el X Encuentro Interamericano de Pastoral Educativa (CIEC, 9 y 10 de abril 2027) y validando criterios para sus Eucaristías de Apertura y Cierre.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="time-badge">17:05 - 17:15</div>
+          <div class="timeline-content">
+            <h4>Foto oficial de la Comisión junto a Óscar Pérez (10 min)</h4>
+            <p style="margin-bottom: 0.55rem;">Registro fotográfico de los integrantes de la Comisión Nacional junto a Óscar Pérez antes de la oración final.</p>
+            <a href="https://photos.app.goo.gl/iwEiSrgc9oCksreP7" target="_blank" rel="noopener" class="btn btn-outline btn-sm print-hide">
+              Ver / Subir Fotos en Álbum del Encuentro
+            </a>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="time-badge">17:15 - 17:30</div>
+          <div class="timeline-content">
+            <h4>Envío y cierre en sala (15 min)</h4>
+            <p>Lectura breve de los acuerdos asumidos, oración de envío y agradecimiento por el servicio prestado durante el año.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="time-badge">17:30 - 18:45</div>
+          <div class="timeline-content">
+            <h4>Traslado al Colegio de los Sagrados Corazones (75 min)</h4>
+            <p>Salida puntual a las 17:30 hrs en vehículos compartidos hacia el lugar del concierto.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="time-badge">19:00 hrs</div>
+          <div class="timeline-content">
+            <h4>Signo de comunión: Concierto Orquesta Red Educacional Santo Tomás de Aquino</h4>
+            <p>Cierre contemplativo y festivo de la jornada celebrando la educación católica viva a través de la música de nuestros estudiantes.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- RECUADRO PARA NO OLVIDAR: ITINERARIO Y LOGÍSTICA -->
+      <div class="no-olvidar-box">
+        <div class="no-olvidar-header">
+          <span class="no-olvidar-title">Para no olvidar - Acuerdos prácticos y logística del día</span>
+          <span class="no-olvidar-hint">Se guarda automáticamente e integra al Acta</span>
+        </div>
+        <textarea id="no-olvidar-programa" rows="2" oninput="saveNoOlvidar()" placeholder="Anota aquí recordatorios clave de la jornada (ej. traslado en vehículos a las 17:30 hrs, contactos pendientes, agradecimientos)..."></textarea>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: BLOQUE 1 EVALUACIÓN Y LINEAMIENTOS -->
+    <section id="bloque2" class="card-section">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">2. Bloque 1 - Reconocer (12:05 - 13:20 hrs)</span>
+          <h2>Evaluar el Caminar y Cerrar Proceso Documental</h2>
+        </div>
+      </div>
+
+      <!-- PANEL INTEGRADO DE EVALUACIÓN -->
+      <div class="eval-panel" id="panel-evaluacion-pdf">
+        <div class="eval-header">
+          <div>
+            <h3>Cosecha de los 4 Objetivos del Plan Trienal</h3>
+            <p style="font-size: 0.88rem; color: #475569;">Registra aquí el consenso en sala y descarga la ficha resumen en PDF como evidencia del caminar 2026:</p>
+          </div>
+          <div class="eval-actions-top">
+            <button class="btn btn-accent btn-sm" onclick="exportEvalPDF()">
+              Descargar Síntesis Evaluación (PDF)
+            </button>
+            <a href="https://forms.gle/R8Bdkv8aBkzQceqJ9" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+              Alternativa: Formulario Evaluación 2026
+            </a>
+          </div>
+        </div>
+
+        <div class="table-responsive" style="margin-bottom: 1.25rem;">
+          <table class="eval-table">
+            <thead>
+              <tr>
+                <th style="width: 58%;">Objetivo del Plan Trienal Ajustado</th>
+                <th style="width: 18%;">Horizonte</th>
+                <th style="width: 24%;">Nivel de Logro Consensuado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Escucha y diálogo:</strong> Favorecer procesos de escucha y diálogo de líderes y agentes educativo-pastorales de las distintas zonas y diócesis.</td>
+                <td><span class="meta-tag">Base 2024</span></td>
+                <td>
+                  <select class="level-select eval-level" data-obj="0" onchange="saveEval()">
+                    <option value="Sin evaluar">Seleccionar...</option>
+                    <option value="Alto">Alto</option>
+                    <option value="Medio">Medio</option>
+                    <option value="Bajo">Bajo</option>
+                    <option value="No logrado">No logrado</option>
+                  </select>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>2. Agrupaciones Diocesanas:</strong> Apoyar la creación, articulación y acompañamiento a las agrupaciones diocesanas de educación católica.</td>
+                <td><span class="meta-tag">Consolidación 2025</span></td>
+                <td>
+                  <select class="level-select eval-level" data-obj="1" onchange="saveEval()">
+                    <option value="Sin evaluar">Seleccionar...</option>
+                    <option value="Alto">Alto</option>
+                    <option value="Medio">Medio</option>
+                    <option value="Bajo">Bajo</option>
+                    <option value="No logrado">No logrado</option>
+                  </select>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>3. Liderazgo y orientaciones:</strong> Generar lineamientos para fortalecer la gestión del liderazgo pastoral y orientaciones pastorales desde nuestras reflexiones.</td>
+                <td><span class="meta-tag active">Vigente 2026-2027</span></td>
+                <td>
+                  <select class="level-select eval-level" data-obj="2" onchange="saveEval()">
+                    <option value="Sin evaluar">Seleccionar...</option>
+                    <option value="Alto">Alto</option>
+                    <option value="Medio">Medio</option>
+                    <option value="Bajo">Bajo</option>
+                    <option value="No logrado">No logrado</option>
+                  </select>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>4. Pastoral orgánica diocesana:</strong> Promover una pastoral educativa en comunión con las líneas pastorales diocesanas y crear espacios orgánicos.</td>
+                <td><span class="meta-tag active">Vigente 2026-2027</span></td>
+                <td>
+                  <select class="level-select eval-level" data-obj="3" onchange="saveEval()">
+                    <option value="Sin evaluar">Seleccionar...</option>
+                    <option value="Alto">Alto</option>
+                    <option value="Medio">Medio</option>
+                    <option value="Bajo">Bajo</option>
+                    <option value="No logrado">No logrado</option>
+                  </select>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="eval-notes-grid">
+          <div class="form-group">
+            <label for="eval-logros">Logros alcanzados en 2026:</label>
+            <textarea id="eval-logros" rows="3" oninput="saveEval()" placeholder="Síntesis de los principales frutos del año..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="eval-retos">Retos y ajustes requeridos:</label>
+            <textarea id="eval-retos" rows="3" oninput="saveEval()" placeholder="Nudos críticos o adaptaciones que exigió el plan..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="eval-aprendizajes">Aprendizajes clave (qué fortalecer / qué dejar):</label>
+            <textarea id="eval-aprendizajes" rows="3" oninput="saveEval()" placeholder="Criterios de mejora como servicio consultivo..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- HITO DOCUMENTAL LINEAMIENTOS -->
+      <div class="doc-closure-card">
+        <div style="max-width: 600px;">
+          <h3>Paso 4: Hito de Cierre - Lineamientos para el Reconocimiento Eclesial</h3>
+          <p style="font-size: 0.9rem; color: #475569;">
+            Validación final ("luz verde") del marco nacional <em>"Lineamientos generales para el reconocimiento eclesial de la escuela católica en Chile"</em> (Edición octubre 2026), cerrando su proceso de elaboración para su entrega formal al Área de Educación y trámite ante la Asamblea Plenaria de los Obispos.
+          </p>
+        </div>
+        <div class="doc-links-bar">
+          <button class="btn btn-secondary" onclick="openModal('modal-lineamientos')">
+            Ver Presentación Síntesis (12 Láminas)
+          </button>
+          <a href="https://docs.google.com/document/d/1Ao_C2Wdh2yVe5oyjQJjBrVXhnlLD2vpDFXn2yHsR8gM/edit?usp=sharing" target="_blank" rel="noopener" class="btn btn-primary">
+            Abrir Documento en Google Docs
+          </a>
+        </div>
+      </div>
+
+      <!-- RECUADRO PARA NO OLVIDAR: EVALUACIÓN Y LINEAMIENTOS -->
+      <div class="no-olvidar-box">
+        <div class="no-olvidar-header">
+          <span class="no-olvidar-title">Para no olvidar - Acuerdos sobre Evaluación y Lineamientos</span>
+          <span class="no-olvidar-hint">Se guarda automáticamente e integra al Acta</span>
+        </div>
+        <textarea id="no-olvidar-bloque1" rows="2" oninput="saveNoOlvidar()" placeholder="Registra aquí el acuerdo de cierre documental, pasos para presentar los Lineamientos a la Asamblea Plenaria de la CECh o criterios de mejora..."></textarea>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: BLOQUE 2 PIZARRA VIVA Y MATRIZ 2027 -->
+    <section id="bloque3" class="card-section">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">3. Bloque 2 - Proyectar Parte A (14:30 - 15:40 hrs)</span>
+          <h2>"La Comisión que Soñamos"</h2>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="resetDemoData()">Restaurar los 4 ejemplos base</button>
+      </div>
+
+      <p style="font-size: 0.94rem; color: #475569; margin-bottom: 1.25rem;">
+        A la luz del camino recorrido en 2026 y mirando los desafíos de las comunidades educativas en Chile, cada integrante comparte en círculo sus afirmaciones proféticas para los próximos 3 años. Al presionar <strong>"+ Agregar al Muro de la Comisión"</strong>, la tarjeta aparecerá inmediatamente aquí abajo.
+      </p>
+
+      <div class="dream-form-box">
+        <div class="dream-form-grid">
+          <div class="form-group">
+            <label for="dream-author">Integrante (opcional)</label>
+            <input type="text" id="dream-author" placeholder="Ej. Freddy / Red o diócesis" />
+          </div>
+          <div class="form-group">
+            <label for="dream-cat">Eje de afinidad</label>
+            <select id="dream-cat">
+              <option value="Acompañamiento diocesano">Acompañamiento diocesano y redes</option>
+              <option value="Liderazgo y formación">Liderazgo pastoral y cuidado</option>
+              <option value="Incidencia y diálogo">Incidencia pública y cultura del diálogo</option>
+              <option value="Comunicación y redes">Comunicación e insumos prácticos</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="dream-form-grid">
+          <div class="form-group">
+            <label for="dream-1">1. En los próximos años, nuestra Comisión contará con...</label>
+            <textarea id="dream-1" rows="2" placeholder="Escribe la primera afirmación profética..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="dream-2">2. Será un espacio que aporte a las diócesis y escuelas en/por...</label>
+            <textarea id="dream-2" rows="2" placeholder="Escribe la segunda afirmación (opcional)..."></textarea>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end;">
+          <button class="btn btn-primary" onclick="addDream()">+ Agregar al Muro de la Comisión</button>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="filter-bar">
+        <span style="font-size: 0.82rem; font-weight: 600; color: #64748b;">Filtrar por afinidad:</span>
+        <button class="filter-chip active" data-filter="TODOS" onclick="setFilter('TODOS', this)">Todos (<span id="count-all">0</span>)</button>
+        <button class="filter-chip" data-filter="Acompañamiento diocesano" onclick="setFilter('Acompañamiento diocesano', this)">Acompañamiento diocesano</button>
+        <button class="filter-chip" data-filter="Liderazgo y formación" onclick="setFilter('Liderazgo y formación', this)">Liderazgo y formación</button>
+        <button class="filter-chip" data-filter="Incidencia y diálogo" onclick="setFilter('Incidencia y diálogo', this)">Incidencia y diálogo</button>
+        <button class="filter-chip" data-filter="Comunicación y redes" onclick="setFilter('Comunicación y redes', this)">Comunicación y redes</button>
+      </div>
+
+      <!-- AQUÍ SE RENDERIZAN LAS TARJETAS EN VIVO -->
+      <div class="dreams-wall" id="dreams-wall"></div>
+
+      <!-- MATRIZ 2027 COMPLETAMENTE EDITABLE -->
+      <div id="matriz2027" style="padding-top: 1.5rem; border-top: 1px solid var(--border);">
+        <div class="section-header" style="border-bottom: none; padding-bottom: 0; margin-bottom: 1rem;">
+          <div>
+            <span class="section-tag">Proyección Editorial y Servicio Territorial (Tabla Editable)</span>
+            <h2>Matriz de Calendarización de Insumos 2027</h2>
+            <p style="font-size: 0.9rem; color: #475569; margin-top: 0.25rem;">
+              Propuesta base modificable en vivo: puedes editar directamente cualquier celda, agregar nuevas filas o eliminar las que no correspondan.
+            </p>
+          </div>
+          <div class="matrix-actions" style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <button class="btn btn-primary btn-sm" onclick="addMatrixRow()">+ Agregar Fila</button>
+            <button class="btn btn-outline btn-sm" onclick="resetMatrixData()">Restaurar propuesta base</button>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th style="width: 17%;">Trimestre / Fecha</th>
+                <th style="width: 44%;">Insumo o Documento Orientador</th>
+                <th style="width: 17%;">Objetivo Plan Trienal</th>
+                <th style="width: 18%;">Equipo Responsable</th>
+                <th style="width: 4%;" class="row-del-btn-col"></th>
+              </tr>
+            </thead>
+            <tbody id="matrix-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- RECUADRO PARA NO OLVIDAR: PROYECCIÓN 2027 -->
+      <div class="no-olvidar-box">
+        <div class="no-olvidar-header">
+          <span class="no-olvidar-title">Para no olvidar - Acuerdos sobre Proyección e Insumos 2027</span>
+          <span class="no-olvidar-hint">Se guarda automáticamente e integra al Acta</span>
+        </div>
+        <textarea id="no-olvidar-bloque2" rows="2" oninput="saveNoOlvidar()" placeholder="Anota aquí prioridades consensuadas, criterios de edición de las fichas Misión de Esperanza o fechas de próximas sesiones 2027..."></textarea>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: BLOQUE 3 DIÁLOGO CON ÓSCAR PÉREZ Y HORIZONTE CIEC 2027 -->
+    <section id="bloque1" class="card-section">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">4. Bloque 3 - Interpretar y Proyectar Parte B (16:00 - 17:05 hrs)</span>
+          <h2>Diálogo con Óscar Pérez y Horizonte CIEC 2027</h2>
+        </div>
+      </div>
+
+      <div class="b1-grid">
+        <!-- Columna Izquierda: Ejes y Preguntas para el Conversatorio -->
+        <div class="b1-card">
+          <div>
+            <h3>Ejes y Preguntas Detonadoras del Conversatorio</h3>
+            <p style="font-size: 0.88rem; color: #475569; margin-top: 0.25rem;">
+              Formato: 20 minutos de exposición inicial seguidos de 40 minutos de conversación abierta en torno a tres claves:
+            </p>
+          </div>
+
+          <div class="axes-pills">
+            <span class="axis-badge">1. Escenario socio-cultural y juvenil</span>
+            <span class="axis-badge">2. Rol de las familias hoy</span>
+            <span class="axis-badge">3. Centralidad de Cristo en clave dialógica</span>
+          </div>
+
+          <div id="b1-questions-list" style="display: flex; flex-direction: column; gap: 0.55rem;"></div>
+
+          <div style="display: flex; gap: 0.5rem; margin-top: 0.25rem;">
+            <input type="text" id="b1-new-question" placeholder="Agregar otra pregunta o resonancia del diálogo..." onkeypress="if(event.key==='Enter') addB1Question()" />
+            <button class="btn btn-primary btn-sm" onclick="addB1Question()">+ Sumar</button>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Documentos y Enlaces de Referencia (CIEC / Ponencia) -->
+        <div class="b1-card">
+          <div>
+            <h3>Documentos y Referencias (CIEC / Diálogo)</h3>
+            <p style="font-size: 0.88rem; color: #475569; margin-top: 0.25rem;">
+              Espacio para compartir o dejar vinculados documentos de Óscar Pérez, insumos de la Confederación Interamericana de Educación Católica (CIEC) o síntesis posteriores:
+            </p>
+          </div>
+
+          <div id="b1-resources-list" style="display: flex; flex-direction: column; gap: 0.55rem;"></div>
+
+          <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 0.9rem; display: flex; flex-direction: column; gap: 0.55rem;">
+            <span style="font-size: 0.78rem; font-weight: 700; color: var(--primary);">Añadir enlace a documento o presentación:</span>
+            <input type="text" id="b1-res-title" placeholder="Título del documento (ej. Documento CIEC / Síntesis ponencia)" />
+            <div style="display: flex; gap: 0.5rem;">
+              <input type="url" id="b1-res-url" placeholder="https://..." />
+              <button class="btn btn-secondary btn-sm" onclick="addB1Resource()">Guardar</button>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top: 0.25rem;">
+            <label for="b1-notes">Ideas fuerza o ecos clave recogidos del diálogo:</label>
+            <textarea id="b1-notes" rows="3" oninput="saveB1Notes()" placeholder="Anota aquí las principales luces recogidas de la conversación con Óscar Pérez..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOQUE LITÚRGICO: X ENCUENTRO INTERAMERICANO DE PASTORAL EDUCATIVA - CIEC (9 Y 10 DE ABRIL 2027) -->
+      <div class="misa-panel">
+        <div class="section-header" style="border-bottom: none; padding-bottom: 0; margin-bottom: 1rem;">
+          <div style="max-width: 720px;">
+            <span class="section-tag">Comunión Continental y Hospitalidad Eclesial · 9 y 10 de abril 2027</span>
+            <h2>Propuesta Litúrgica: X Encuentro Interamericano de Pastoral Educativa (CIEC)</h2>
+            <p style="font-size: 0.9rem; color: #475569; margin-top: 0.25rem;">
+              Lema: <strong>"Custodiar la humanidad: Cuidar la vida, humanizar la tecnología y tejer caminos de paz"</strong>. Revisa y ajusta en sala los signos para las Eucaristías de Apertura (viernes 9) y Cierre (sábado 10 de abril, Octava de Pascua):
+            </p>
+          </div>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <a href="https://docs.google.com/document/d/1ms0vx-bwFmYJNG-CVrw-5USBxvlwpjltD-S1qLVTnH4/edit?usp=sharing" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+              Abrir Borrador Litúrgico (Google Docs)
+            </a>
+            <button class="btn btn-outline btn-sm" onclick="resetMisaData()">Restaurar sugerencias base</button>
+          </div>
+        </div>
+
+        <div class="misa-box">
+          <div class="misa-grid">
+            <div class="form-group">
+              <label for="misa-monicion">1. Ritos Iniciales y Acogida de Delegaciones (Viernes 9 de abril):</label>
+              <textarea id="misa-monicion" rows="4" oninput="saveMisa()"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="misa-signos">2. Liturgia de la Palabra y Oración Universal (Idiomas y 3 ejes):</label>
+              <textarea id="misa-signos" rows="4" oninput="saveMisa()"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="misa-ofrendas">3. Presentación de Dones y Despedida (Apertura - Viernes 9):</label>
+              <textarea id="misa-ofrendas" rows="4" oninput="saveMisa()"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="misa-envio">4. Misa de Cierre y Envío Misionero (Sábado 10 de abril):</label>
+              <textarea id="misa-envio" rows="4" oninput="saveMisa()"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RECUADRO PARA NO OLVIDAR: ÓSCAR PÉREZ Y CIEC ABRIL 2027 -->
+      <div class="no-olvidar-box">
+        <div class="no-olvidar-header">
+          <span class="no-olvidar-title">Para no olvidar - Acuerdos sobre Diálogo CIEC y Liturgias Abril 2027</span>
+          <span class="no-olvidar-hint">Se guarda automáticamente e integra al Acta</span>
+        </div>
+        <textarea id="no-olvidar-bloque3" rows="2" oninput="saveNoOlvidar()" placeholder="Registra aquí compromisos con Óscar Pérez / CIEC, responsables del guion litúrgico o coordinaciones para el 9 y 10 de abril 2027..."></textarea>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 5: BITÁCORA DE ACUERDOS -->
+    <section id="bitacora" class="card-section">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">5. Síntesis Ejecutiva</span>
+          <h2>Bitácora de Acuerdos y Cierre de Jornada</h2>
+        </div>
+      </div>
+
+      <div class="bitacora-box">
+        <div class="form-group">
+          <label for="closing-notes">Síntesis general de acuerdos operativos y observaciones finales para el Área de Educación de la CECh:</label>
+          <textarea id="closing-notes" rows="4" oninput="saveNotes()" placeholder="Registra aquí la síntesis global de cierre de la jornada (todos los recuadros 'Para no olvidar' se exportan automáticamente junto a este resumen)..."></textarea>
+        </div>
+
+        <div class="export-actions">
+          <button class="btn btn-accent" onclick="downloadActa()">Descargar Acta Ejecutiva (.txt)</button>
+          <button class="btn btn-outline" onclick="copySummary()">Copiar Resumen al Portapapeles</button>
+          <a href="https://photos.app.goo.gl/iwEiSrgc9oCksreP7" target="_blank" rel="noopener" class="btn btn-secondary">
+            Álbum de Fotos del Encuentro
+          </a>
+          <span class="status-toast" id="status-msg">Guardado automáticamente en este navegador</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>Comisión Nacional de Pastoral Educativa</strong>
+    Área de Educación - Conferencia Episcopal de Chile (CECh) | Santiago, 11 de diciembre de 2026
+  </footer>
+
+  <!-- MODAL PRESENTACIÓN SÍNTESIS LINEAMIENTOS (12 LÁMINAS) -->
+  <div class="modal-backdrop" id="modal-lineamientos" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span style="font-size:0.75rem; font-weight:700; color:var(--secondary); text-transform:uppercase;">Síntesis para Validación (Bloque 1)</span>
+          <h3 style="color: var(--primary);">Lineamientos para el Reconocimiento Oficial de la Escuela Católica</h3>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('modal-lineamientos')">Cerrar</button>
+      </div>
+
+      <div class="slide-viewer" id="slide-viewer">
+        <div>
+          <div class="slide-kicker" id="slide-kicker">Lámina 1 de 12</div>
+          <div class="slide-title" id="slide-title"></div>
+          <div class="slide-body" id="slide-body"></div>
+        </div>
+
+        <div class="slide-controls">
+          <button class="btn btn-outline btn-sm" onclick="prevSlide()">Anterior</button>
+          <span class="slide-counter" id="slide-counter">1 / 12</span>
+          <button class="btn btn-secondary btn-sm" onclick="nextSlide()">Siguiente</button>
+        </div>
+      </div>
+
+      <div class="external-link-box">
+        <div>
+          <strong style="font-size: 0.85rem; color: var(--primary); display: block;">Documento íntegro en línea (Edición octubre 2026)</strong>
+          <span style="font-size: 0.8rem; color: var(--text-muted);">Accede directamente al texto completo en Google Docs para consultas puntuales durante la validación.</span>
+        </div>
+        <a href="https://docs.google.com/document/d/1Ao_C2Wdh2yVe5oyjQJjBrVXhnlLD2vpDFXn2yHsR8gM/edit?usp=sharing" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+          Abrir Documento en Google Docs
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY_B1_Q   = 'cech_ped_b1_q_2026_v9';
+    const STORAGE_KEY_B1_RES = 'cech_ped_b1_res_2026_v9';
+    const STORAGE_KEY_B1_NOT = 'cech_ped_b1_not_2026_v9';
+    const STORAGE_KEY_EVAL   = 'cech_ped_eval_2026_v9';
+    const STORAGE_KEY_DREAMS = 'cech_ped_dreams_2026_v9';
+    const STORAGE_KEY_MATRIX = 'cech_ped_matrix_2027_v9';
+    const STORAGE_KEY_MISA   = 'cech_ped_misa_ciec_2027_v9';
+    const STORAGE_KEY_NOTES  = 'cech_ped_notes_2026_v9';
+    const STORAGE_KEY_NO_OLV = 'cech_ped_no_olvidar_2026_v9';
+
+    let currentFilter = 'TODOS';
+    let currentSlideIdx = 0;
+
+    /* Datos iniciales Bloque 3 (Óscar Pérez / CIEC) */
+    const defaultB1Questions = [
+      '¿Qué signos de esperanza y qué urgencias culturales observan hoy desde la mirada regional/interamericana (CIEC) en las escuelas católicas?',
+      '¿Cómo acompañar a las familias y educadores para sostener la alianza educativa en contextos de fragilidad y desgaste?',
+      '¿Qué pasos concretos fortalecen una identidad católica abierta al diálogo sin diluir la centralidad de Jesucristo?'
+    ];
+
+    const defaultB1Resources = [
+      {
+        id: 1,
+        title: 'Sitio Oficial Confederación Interamericana de Educación Católica (CIEC)',
+        url: 'https://ciec.edu.co/'
+      }
+    ];
+
+    /* Datos iniciales Propuesta Litúrgica X Encuentro Interamericano CIEC (9 y 10 abril 2027) */
+    const defaultMisa = {
+      monicion: 'Procesión de entrada con delegaciones de educadores de los países participantes de la CIEC portando la Cruz del Encuentro, la Biblia y recipientes con tierra de las naciones de América. Aspersión bautismal con agua bendita en el gozo de la II Semana de Pascua.',
+      signos: 'Entronización del Evangeliario con cirios portados por docentes de educación pública y privada. Lecturas propias del viernes de la II Semana de Pascua (Hch 5, 34-42; Sal 26; Jn 6, 1-15). Oración Universal por las delegaciones en lenguas originarias y principales idiomas del continente (Español, Portugués, Inglés y Francés) en torno a Vida, Tecnología y Paz.',
+      ofrendas: 'Junto al pan y el vino, representantes de instituciones de la CIEC presentan dispositivos tecnológicos (signo de humanizar el trabajo digital) y plantas nativas. Bendición final e invocación a Nuestra Señora del Carmen, Patrona de Chile, con canto mariano continental.',
+      envio: 'Sábado 10 de abril (Eucaristía de Cierre y Envío): Tras la comunión, entrega a cada delegación participante de la "Luz de la Esperanza" (cirio encendido en el Cirio Pascual) y la Carta Compromiso de la Educación Católica Interamericana, integrando a comunidades locales de Santiago. Responsables guion: [Por definir]'
+    };
+
+    const slidesData = [
+      {
+        kicker: 'Portada · Conferencia Episcopal de Chile',
+        title: 'Lineamientos para el Reconocimiento Oficial de la Escuela Católica en Chile',
+        body: '<p>Marco Nacional de Comunión, Discernimiento y Acompañamiento Pastoral elaborado por la Comisión Nacional de Pastoral Educativa (Edición consolidada 2026) para presentar a la Asamblea Plenaria de Obispos.</p>'
+      },
+      {
+        kicker: 'Evolución Institucional',
+        title: 'Del Aporte Comunitario a la Decisión Normativa',
+        body: '<ul><li><strong>Propósito:</strong> Pasar de un trámite formal a un proceso vivo de discernimiento y fidelidad a la misión evangelizadora.</li><li><strong>Proceso Sinodal:</strong> Nace del diálogo entre la CECh, vicarías de educación, sostenedores y congregaciones religiosas de Chile.</li><li><strong>Marco de Comunión:</strong> Supera la dispersión de criterios diocesanos sin imponer una reglamentación rígida ni burocrática.</li></ul>'
+      },
+      {
+        kicker: 'Derecho Canónico y Tipologías',
+        title: 'Fundamentos Canónicos y Tipologías de Colegios',
+        body: '<ul><li><strong>Código de Derecho Canónico:</strong> Canon 803 §1 (dirección o reconocimiento escrito), Canon 803 §3 (uso del nombre "católica" con consentimiento expreso) y Canon 806 (vigilancia e inspección del Obispo diocesano).</li><li><strong>Tipologías:</strong> Establecimientos diocesanos/parroquiales, obras de congregaciones o institutos de vida consagrada, y fundaciones o corporaciones laicales.</li></ul>'
+      },
+      {
+        kicker: 'Articulación Pastoral',
+        title: 'Figuras de Comunión y Territorialidad',
+        body: '<ul><li><strong>Párroco de Referencia:</strong> Vínculo con el territorio eclesial en clave de colaboración, sin convertir la escuela en dependencia parroquial.</li><li><strong>Capellán / Sacerdote:</strong> Atención sacramental y acompañamiento espiritual.</li><li><strong>Coordinador Pastoral:</strong> Articula el Plan Pastoral de forma transversal con el PEI y la vida escolar, junto a catequistas y agentes.</li></ul>'
+      },
+      {
+        kicker: 'Perfil Institucional',
+        title: 'Liderazgo y Corresponsabilidad Educativa',
+        body: '<ul><li><strong>Perfil del Director / Rector:</strong> Adhesión explícita a la fe católica, idoneidad testimonial y capacidad para resguardar la identidad del PEI.</li><li><strong>Comunidad de Educadores:</strong> Obra coral ("nadie educa solo"), formación permanente doctrinal y pedagógica, y justicia laboral conforme a la Doctrina Social de la Iglesia.</li></ul>'
+      },
+      {
+        kicker: 'Dimensión Curricular',
+        title: 'El Diálogo Fe-Cultura en el Aula',
+        body: '<ul><li><strong>Educación Religiosa Escolar (ERE):</strong> Implementación del EREC 2020, certificación de idoneidad (Missio Canonica) y transversalidad del Evangelio en el currículo.</li><li><strong>Distinción con la Catequesis:</strong> La clase de Religión tiene carácter escolar y pedagógico; la catequesis sacramental es de iniciación en la fe, voluntaria y subsidiaria.</li></ul>'
+      },
+      {
+        kicker: 'Sostenibilidad Ética',
+        title: 'Corresponsabilidad vs. Lógica Mercantil',
+        body: '<ul><li><strong>Corresponsabilidad Solidaria:</strong> El reconocimiento es vínculo de comunión, trabajo colaborativo en red y aporte razonable para sostener servicios de acompañamiento pastoral.</li><li><strong>Blindaje Anti-Mercantil:</strong> No es una franquicia ni una membresía pagada; se prohíbe cualquier cobro comercial o certificación con fines de lucro.</li></ul>'
+      },
+      {
+        kicker: 'Protocolos ISE · Cuidado y Esperanza',
+        title: 'Cultura del Cuidado y Convivencia Escolar',
+        body: '<ul><li><strong>Requisito de Identidad:</strong> Incorporación obligatoria de las normas de Integridad en el Servicio Eclesial (ISE) en los reglamentos de convivencia.</li><li><strong>Ambientes Sanos y Seguros:</strong> Alineación plena con "Cuidado y Esperanza" de la CECh. Sin una política efectiva de prevención y buen trato, un colegio no puede ser reconocido como católico.</li></ul>'
+      },
+      {
+        kicker: 'Procedimiento Diocesano',
+        title: 'Itinerario en 4 Pasos para el Reconocimiento Oficial',
+        body: '<ul><li><strong>1. Solicitud Formal:</strong> Carta oficial del Sostenedor y Director al Obispo diocesano.</li><li><strong>2. Antecedentes:</strong> Entrega de PEI, Estatutos, Plan Pastoral, Protocolos ISE y equipo directivo.</li><li><strong>3. Evaluación:</strong> Visita pastoral de la Vicaría o Delegación y diálogo con la comunidad.</li><li><strong>4. Decreto:</strong> Emisión del Decreto Diocesano y seguimiento (renovación cada 5 años).</li></ul>'
+      },
+      {
+        kicker: 'Cláusula de Salida y Revocación',
+        title: 'Resguardo de la Identidad y Desvinculación',
+        body: '<ul><li><strong>Facultad del Obispo (CDC 803 §3 y 806):</strong> Puede retirar el reconocimiento ante debilitamiento grave de las condiciones de identidad, prohibiendo el uso del nombre "Católica".</li><li><strong>Gradualidad y Discernimiento:</strong> La revocación es última instancia tras diálogo, advertencia y plazo prudencial de corrección, velando siempre por el bien de estudiantes y familias.</li></ul>'
+      },
+      {
+        kicker: 'Autodiagnóstico Institucional',
+        title: 'Niveles de Formalización y Madurez',
+        body: '<ul><li><strong>Nivel I · Mínimos:</strong> Voluntad explícita de vinculación, PEI cristiano, cumplimiento ERE y protocolos ISE (Reconocimiento Provisorio).</li><li><strong>Nivel II · Medios:</strong> Identidad impregna la gestión, Plan Pastoral integrado, Missio Canonica al día y red diocesana (Reconocimiento Ordinario).</li><li><strong>Nivel III · Altos:</strong> Coherencia plena fe-gestión, liderazgo consolidado y justicia laboral (Reconocimiento Pleno).</li></ul>'
+      },
+      {
+        kicker: 'Moción de Cierre',
+        title: 'Conclusión y Moción de Aprobación',
+        body: '<p style="margin-bottom:0.85rem; font-style:italic;">"Educar es un acto de esperanza y una pasión que se renueva." - Papa León XIV (Diseñar nuevos mapas de esperanza, 3.2)</p><p><strong>Acuerdo en sala:</strong> Dar validación técnica final al marco de Lineamientos para su entrega formal al Área de Educación y tramitación ante la Asamblea Plenaria de los Obispos de Chile.</p>'
+      }
+    ];
+
+    const defaultDreams = [
+      {
+        id: 1,
+        author: 'Ejemplo orientador',
+        category: 'Acompañamiento diocesano',
+        dream1: 'Contará con vínculos estables y fraternos con todas las Agrupaciones Diocesanas de Educación Católica del país.',
+        dream2: 'Será un puente ágil que transforme la sensación de aislamiento de los encargados diocesanos en una verdadera red de apoyo.'
+      },
+      {
+        id: 2,
+        author: 'Ejemplo orientador',
+        category: 'Liderazgo y formación',
+        dream1: 'Contará con una ruta permanente de formación y autocuidado para coordinadores pastorales y educadores.',
+        dream2: 'Aportará criterios claros para dignificar el rol pastoral y responder desde el Evangelio al desgaste y la salud mental en las escuelas.'
+      },
+      {
+        id: 3,
+        author: 'Ejemplo orientador',
+        category: 'Incidencia y diálogo',
+        dream1: 'Contará con una voz profética, propositiva y bien fundamentada ante las políticas educativas públicas y los desafíos culturales actuales.',
+        dream2: 'Aportará criterios claros de identidad en clave dialógica para que los colegios católicos construyan puentes de encuentro y ciudadanía.'
+      },
+      {
+        id: 4,
+        author: 'Ejemplo orientador',
+        category: 'Comunicación y redes',
+        dream1: 'Contará con canales ágiles de difusión y una biblioteca viva de subsidios pastorales breves y aplicables.',
+        dream2: 'Aportará herramientas concretas para el año litúrgico, la alianza familia-escuela y el intercambio de buenas prácticas entre diócesis.'
+      }
+    ];
+
+    const defaultMatrixRows = [
+      {
+        id: 101,
+        trimestre: '1er Trimestre\n(Marzo - Mayo)',
+        insumo: '1. Lineamientos de Reconocimiento Eclesial: Presentación al Área de Educación y trámite ante la Asamblea Plenaria de la CECh (difusión nacional y guía diocesana tras aprobación plenaria).\n2. Ficha práctica Coordinador Pastoral: "Dignificar y cuidar al que anima y acompaña la Pastoral Educativa" (perfil, tiempos y respaldo directivo). Evaluar canal WhatsApp y enlaces para Encuentro 2027.',
+        objetivo: 'Obj. 3 (Liderazgo pastoral) y Obj. 4 (Comunión diocesana)',
+        responsable: ''
+      },
+      {
+        id: 102,
+        trimestre: '2do Trimestre\n(Junio - Agosto)',
+        insumo: 'Ruta permanente "Misión de Esperanza - Educadores" (Fichas RIE): Reedición y ampliación enfocada en la vocación del educador como ministro y misionero, incorporando autocuidado, manejo del estrés docente, salud mental y convivencia educativa. Evaluar encuentro remoto.',
+        objetivo: 'Obj. 3 (Orientaciones y formación de líderes)',
+        responsable: ''
+      },
+      {
+        id: 103,
+        trimestre: '3er Trimestre\n(Septiembre - Noviembre)',
+        insumo: 'Ruta permanente "Misión de Esperanza - Familias y Apoderados" (Fichas RIE) y reedición serie Estudiantes: Herramientas pastorales cercanas para fortalecer la alianza familia-escuela, el acompañamiento socioemocional, la salud mental y la convivencia educativa.',
+        objetivo: 'Obj. 4 (Pastoral orgánica y comunión)',
+        responsable: ''
+      },
+      {
+        id: 104,
+        trimestre: 'Cierre Anual\n(Noviembre - Diciembre)',
+        insumo: 'Subsidio breve de buenas prácticas: "De la carga a la red de apoyo" (experiencias exitosas de articulación y trabajo colaborativo entre Agrupaciones Diocesanas de Educación Católica).',
+        objetivo: 'Obj. 2 (Consolidación de redes) y Obj. 4',
+        responsable: ''
+      },
+      {
+        id: 105,
+        trimestre: 'Transversal\n(Todo el año)',
+        insumo: 'Subsidios breves de tiempo litúrgico y hitos escolares: Fichas y orientaciones pastorales para momentos significativos de la vida escolar (Día de la Mujer, Día del Estudiante, Semana Santa, Mes de María, entre otros).',
+        objetivo: 'Obj. 2 y Obj. 4 (Servicio a comunidades)',
+        responsable: ''
+      }
+    ];
+
+    /* Para No Olvidar (Apuntes por sección) */
+    function saveNoOlvidar() {
+      const data = {
+        programa: document.getElementById('no-olvidar-programa').value,
+        bloque1: document.getElementById('no-olvidar-bloque1').value,
+        bloque2: document.getElementById('no-olvidar-bloque2').value,
+        bloque3: document.getElementById('no-olvidar-bloque3').value
+      };
+      localStorage.setItem(STORAGE_KEY_NO_OLV, JSON.stringify(data));
+      flashStatus('Apunte "Para no olvidar" guardado');
+    }
+
+    function loadNoOlvidar() {
+      const saved = localStorage.getItem(STORAGE_KEY_NO_OLV);
+      if (!saved) return;
+      const data = JSON.parse(saved);
+      if (data.programa) document.getElementById('no-olvidar-programa').value = data.programa;
+      if (data.bloque1) document.getElementById('no-olvidar-bloque1').value = data.bloque1;
+      if (data.bloque2) document.getElementById('no-olvidar-bloque2').value = data.bloque2;
+      if (data.bloque3) document.getElementById('no-olvidar-bloque3').value = data.bloque3;
+    }
+
+    /* Diálogo Óscar Pérez / CIEC */
+    function loadB1Questions() {
+      const saved = localStorage.getItem(STORAGE_KEY_B1_Q);
+      return saved ? JSON.parse(saved) : [...defaultB1Questions];
+    }
+
+    function renderB1Questions() {
+      const list = loadB1Questions();
+      const container = document.getElementById('b1-questions-list');
+      container.innerHTML = list.map((q, idx) => `
+        <div class="question-item">
+          <span>${escapeHtml(q)}</span>
+          <button class="delete-btn" title="Eliminar pregunta" onclick="deleteB1Question(${idx})">x</button>
+        </div>
+      `).join('');
+    }
+
+    function addB1Question() {
+      const inp = document.getElementById('b1-new-question');
+      const val = inp.value.trim();
+      if (!val) return;
+      const list = loadB1Questions();
+      list.push(val);
+      localStorage.setItem(STORAGE_KEY_B1_Q, JSON.stringify(list));
+      inp.value = '';
+      renderB1Questions();
+      flashStatus('Pregunta añadida al Bloque 3');
+    }
+
+    function deleteB1Question(idx) {
+      const list = loadB1Questions();
+      list.splice(idx, 1);
+      localStorage.setItem(STORAGE_KEY_B1_Q, JSON.stringify(list));
+      renderB1Questions();
+    }
+
+    function loadB1Resources() {
+      const saved = localStorage.getItem(STORAGE_KEY_B1_RES);
+      return saved ? JSON.parse(saved) : [...defaultB1Resources];
+    }
+
+    function renderB1Resources() {
+      const list = loadB1Resources();
+      const container = document.getElementById('b1-resources-list');
+      if (list.length === 0) {
+        container.innerHTML = '<p style="font-size:0.84rem; color:#64748b;">No hay enlaces agregados todavía.</p>';
+        return;
+      }
+      container.innerHTML = list.map((r, idx) => `
+        <div class="resource-item">
+          <a href="${escapeHtml(r.url)}" target="_blank" rel="noopener" style="font-size:0.88rem; font-weight:600; color:var(--primary); text-decoration:none;">
+            ${escapeHtml(r.title)} &rarr;
+          </a>
+          <button class="delete-btn" title="Quitar enlace" onclick="deleteB1Resource(${idx})">x</button>
+        </div>
+      `).join('');
+    }
+
+    function addB1Resource() {
+      const titleInp = document.getElementById('b1-res-title');
+      const urlInp = document.getElementById('b1-res-url');
+      const title = titleInp.value.trim();
+      const url = urlInp.value.trim();
+      if (!title || !url) {
+        alert('Ingresa el título y el enlace (URL) del documento.');
+        return;
+      }
+      const list = loadB1Resources();
+      list.push({ id: Date.now(), title, url });
+      localStorage.setItem(STORAGE_KEY_B1_RES, JSON.stringify(list));
+      titleInp.value = '';
+      urlInp.value = '';
+      renderB1Resources();
+      flashStatus('Documento vinculado en Bloque 3');
+    }
+
+    function deleteB1Resource(idx) {
+      const list = loadB1Resources();
+      list.splice(idx, 1);
+      localStorage.setItem(STORAGE_KEY_B1_RES, JSON.stringify(list));
+      renderB1Resources();
+    }
+
+    function saveB1Notes() {
+      localStorage.setItem(STORAGE_KEY_B1_NOT, document.getElementById('b1-notes').value);
+      flashStatus('Ecos del diálogo guardados');
+    }
+
+    function loadB1Notes() {
+      const saved = localStorage.getItem(STORAGE_KEY_B1_NOT);
+      if (saved) document.getElementById('b1-notes').value = saved;
+    }
+
+    /* Propuesta Litúrgica CIEC Abril 2027 */
+    function loadMisa() {
+      const saved = localStorage.getItem(STORAGE_KEY_MISA);
+      const data = saved ? JSON.parse(saved) : defaultMisa;
+      document.getElementById('misa-monicion').value = data.monicion || '';
+      document.getElementById('misa-signos').value = data.signos || '';
+      document.getElementById('misa-ofrendas').value = data.ofrendas || '';
+      document.getElementById('misa-envio').value = data.envio || '';
+    }
+
+    function saveMisa() {
+      const data = {
+        monicion: document.getElementById('misa-monicion').value,
+        signos: document.getElementById('misa-signos').value,
+        ofrendas: document.getElementById('misa-ofrendas').value,
+        envio: document.getElementById('misa-envio').value
+      };
+      localStorage.setItem(STORAGE_KEY_MISA, JSON.stringify(data));
+      flashStatus('Propuesta litúrgica CIEC 2027 guardada');
+    }
+
+    function resetMisaData() {
+      if (confirm('¿Restaurar las sugerencias base de la propuesta litúrgica CIEC (abril 2027)?')) {
+        localStorage.setItem(STORAGE_KEY_MISA, JSON.stringify(defaultMisa));
+        loadMisa();
+      }
+    }
+
+    /* Impresión sintética del Programa */
+    function printSyntheticProgram() {
+      document.body.classList.add('printing-program');
+      window.print();
+      setTimeout(() => {
+        document.body.classList.remove('printing-program');
+      }, 400);
+    }
+
+    /* Exportación PDF de la Evaluación */
+    function exportEvalPDF() {
+      document.body.classList.add('printing-eval');
+      window.print();
+      setTimeout(() => {
+        document.body.classList.remove('printing-eval');
+      }, 400);
+    }
+
+    /* Slides Modal */
+    function renderSlide() {
+      const s = slidesData[currentSlideIdx];
+      document.getElementById('slide-kicker').textContent = 'Lámina ' + (currentSlideIdx + 1) + ' de ' + slidesData.length + ' · ' + s.kicker;
+      document.getElementById('slide-title').textContent = s.title;
+      document.getElementById('slide-body').innerHTML = s.body;
+      document.getElementById('slide-counter').textContent = (currentSlideIdx + 1) + ' / ' + slidesData.length;
+    }
+
+    function nextSlide() {
+      currentSlideIdx = (currentSlideIdx + 1) % slidesData.length;
+      renderSlide();
+    }
+
+    function prevSlide() {
+      currentSlideIdx = (currentSlideIdx - 1 + slidesData.length) % slidesData.length;
+      renderSlide();
+    }
+
+    /* Evaluación Bloque 1 */
+    function saveEval() {
+      const levels = Array.from(document.querySelectorAll('.eval-level')).map(s => s.value);
+      const data = {
+        levels,
+        logros: document.getElementById('eval-logros').value,
+        retos: document.getElementById('eval-retos').value,
+        aprendizajes: document.getElementById('eval-aprendizajes').value
+      };
+      localStorage.setItem(STORAGE_KEY_EVAL, JSON.stringify(data));
+      flashStatus('Evaluación 2026 guardada');
+    }
+
+    function loadEval() {
+      const saved = localStorage.getItem(STORAGE_KEY_EVAL);
+      if (!saved) return;
+      const data = JSON.parse(saved);
+      const selects = document.querySelectorAll('.eval-level');
+      if (data.levels) {
+        selects.forEach((sel, idx) => {
+          if (data.levels[idx]) sel.value = data.levels[idx];
         });
-    </script>
+      }
+      if (data.logros) document.getElementById('eval-logros').value = data.logros;
+      if (data.retos) document.getElementById('eval-retos').value = data.retos;
+      if (data.aprendizajes) document.getElementById('eval-aprendizajes').value = data.aprendizajes;
+    }
 
+    /* Muro de Sueños Bloque 2 */
+    function loadDreams() {
+      const saved = localStorage.getItem(STORAGE_KEY_DREAMS);
+      return saved ? JSON.parse(saved) : [...defaultDreams];
+    }
+
+    function saveDreams(dreams) {
+      localStorage.setItem(STORAGE_KEY_DREAMS, JSON.stringify(dreams));
+      flashStatus('Muro actualizado y guardado');
+    }
+
+    function renderDreams() {
+      const dreams = loadDreams();
+      const wall = document.getElementById('dreams-wall');
+      document.getElementById('count-all').textContent = dreams.length;
+
+      const filtered = currentFilter === 'TODOS'
+        ? dreams
+        : dreams.filter(d => d.category === currentFilter);
+
+      if (filtered.length === 0) {
+        wall.innerHTML = '<p style="color:#64748b; font-size:0.9rem; grid-column:1/-1;">No hay aportes registrados en esta categoría todavía.</p>';
+        return;
+      }
+
+      wall.innerHTML = filtered.map(item => `
+        <div class="dream-card" data-cat="${escapeHtml(item.category)}">
+          <div>
+            <div class="dream-card-top">
+              <span class="cat-pill">${escapeHtml(item.category)}</span>
+              <button class="delete-btn" title="Eliminar tarjeta" onclick="deleteDream(${item.id})">x</button>
+            </div>
+            <div class="dream-text">
+              ${item.dream1 ? `<strong>En los próximos años contará con:</strong> ${escapeHtml(item.dream1)}` : ''}
+              ${item.dream2 ? `<strong>Aportará a las diócesis y escuelas en:</strong> ${escapeHtml(item.dream2)}` : ''}
+            </div>
+          </div>
+          <div class="dream-author">${escapeHtml(item.author || 'Integrante Comisión')}</div>
+        </div>
+      `).join('');
+    }
+
+    function addDream() {
+      const author = document.getElementById('dream-author').value.trim();
+      const category = document.getElementById('dream-cat').value;
+      const dream1 = document.getElementById('dream-1').value.trim();
+      const dream2 = document.getElementById('dream-2').value.trim();
+
+      if (!dream1 && !dream2) {
+        alert('Por favor escribe al menos una de las dos afirmaciones antes de agregar.');
+        return;
+      }
+
+      const dreams = loadDreams();
+      dreams.unshift({
+        id: Date.now(),
+        author: author || 'Integrante Comisión',
+        category,
+        dream1,
+        dream2
+      });
+
+      saveDreams(dreams);
+      document.getElementById('dream-author').value = '';
+      document.getElementById('dream-1').value = '';
+      document.getElementById('dream-2').value = '';
+
+      if (currentFilter !== 'TODOS' && currentFilter !== category) {
+        currentFilter = 'TODOS';
+        document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+        document.querySelector('.filter-chip[data-filter="TODOS"]').classList.add('active');
+      }
+
+      renderDreams();
+    }
+
+    function deleteDream(id) {
+      const dreams = loadDreams().filter(d => d.id !== id);
+      saveDreams(dreams);
+      renderDreams();
+    }
+
+    function resetDemoData() {
+      if (confirm('¿Deseas restaurar los 4 ejemplos base en el muro de "La Comisión que Soñamos"?')) {
+        saveDreams([...defaultDreams]);
+        renderDreams();
+      }
+    }
+
+    function setFilter(cat, btn) {
+      currentFilter = cat;
+      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      renderDreams();
+    }
+
+    /* Matriz 2027 Editable */
+    function loadMatrixRows() {
+      const saved = localStorage.getItem(STORAGE_KEY_MATRIX);
+      return saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(defaultMatrixRows));
+    }
+
+    function saveMatrixRows(rows) {
+      localStorage.setItem(STORAGE_KEY_MATRIX, JSON.stringify(rows));
+      flashStatus('Matriz 2027 guardada');
+    }
+
+    function renderMatrix() {
+      const rows = loadMatrixRows();
+      const tbody = document.getElementById('matrix-body');
+
+      tbody.innerHTML = rows.map((r, idx) => `
+        <tr>
+          <td>
+            <textarea class="cell-edit" rows="3" placeholder="Trimestre / fecha..." oninput="updateMatrixCell(${idx}, 'trimestre', this.value)">${escapeHtml(r.trimestre)}</textarea>
+          </td>
+          <td>
+            <textarea class="cell-edit" rows="4" placeholder="Descripción del insumo o documento..." oninput="updateMatrixCell(${idx}, 'insumo', this.value)">${escapeHtml(r.insumo)}</textarea>
+          </td>
+          <td>
+            <textarea class="cell-edit" rows="3" placeholder="Objetivo vinculado..." oninput="updateMatrixCell(${idx}, 'objetivo', this.value)">${escapeHtml(r.objetivo)}</textarea>
+          </td>
+          <td>
+            <textarea class="cell-edit resp" rows="3" placeholder="Asignar responsables..." oninput="updateMatrixCell(${idx}, 'responsable', this.value)">${escapeHtml(r.responsable)}</textarea>
+          </td>
+          <td style="text-align: center; vertical-align: middle;">
+            <button class="row-del-btn" title="Eliminar fila" onclick="deleteMatrixRow(${idx})">x</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function updateMatrixCell(idx, field, value) {
+      const rows = loadMatrixRows();
+      if (rows[idx]) {
+        rows[idx][field] = value;
+        saveMatrixRows(rows);
+      }
+    }
+
+    function addMatrixRow() {
+      const rows = loadMatrixRows();
+      rows.push({
+        id: Date.now(),
+        trimestre: 'Nuevo periodo\n(Por definir)',
+        insumo: '',
+        objetivo: 'Obj. 3 / Obj. 4',
+        responsable: ''
+      });
+      saveMatrixRows(rows);
+      renderMatrix();
+    }
+
+    function deleteMatrixRow(idx) {
+      const rows = loadMatrixRows();
+      if (rows.length <= 1) {
+        alert('Debe mantenerse al menos una fila en la matriz.');
+        return;
+      }
+      if (confirm('¿Eliminar esta fila de la matriz 2027?')) {
+        rows.splice(idx, 1);
+        saveMatrixRows(rows);
+        renderMatrix();
+      }
+    }
+
+    function resetMatrixData() {
+      if (confirm('¿Restaurar las filas originales de la Matriz 2027?')) {
+        const fresh = JSON.parse(JSON.stringify(defaultMatrixRows));
+        saveMatrixRows(fresh);
+        renderMatrix();
+      }
+    }
+
+    /* Bitácora */
+    function saveNotes() {
+      const val = document.getElementById('closing-notes').value;
+      localStorage.setItem(STORAGE_KEY_NOTES, val);
+      flashStatus('Bitácora guardada');
+    }
+
+    function loadNotes() {
+      const saved = localStorage.getItem(STORAGE_KEY_NOTES);
+      if (saved) document.getElementById('closing-notes').value = saved;
+    }
+
+    function buildActaText() {
+      const b1Notes = document.getElementById('b1-notes').value.trim();
+      const b1Res = loadB1Resources();
+      const dreams = loadDreams();
+      const matrixRows = loadMatrixRows();
+      const notes = document.getElementById('closing-notes').value.trim();
+      const levels = Array.from(document.querySelectorAll('.eval-level')).map(s => s.value);
+      const logros = document.getElementById('eval-logros').value.trim();
+      const retos = document.getElementById('eval-retos').value.trim();
+      const aprendizajes = document.getElementById('eval-aprendizajes').value.trim();
+
+      const noOlvProg = document.getElementById('no-olvidar-programa').value.trim();
+      const noOlvB1   = document.getElementById('no-olvidar-bloque1').value.trim();
+      const noOlvB2   = document.getElementById('no-olvidar-bloque2').value.trim();
+      const noOlvB3   = document.getElementById('no-olvidar-bloque3').value.trim();
+
+      const objNames = [
+        'Obj. 1 (Escucha y diálogo zonal/diocesano)',
+        'Obj. 2 (Apoyo a Agrupaciones Diocesanas)',
+        'Obj. 3 (Lineamientos de liderazgo pastoral y orientaciones)',
+        'Obj. 4 (Pastoral educativa en comunión orgánica diocesana)'
+      ];
+
+      let lines = [];
+      lines.push('ACTA EJECUTIVA - JORNADA DE CIERRE 2026');
+      lines.push('Comisión Nacional de Pastoral Educativa - Área de Educación CECh');
+      lines.push('Fecha: Viernes 11 de diciembre de 2026');
+      lines.push('====================================================================');
+      lines.push('');
+
+      if (noOlvProg) {
+        lines.push('0. PARA NO OLVIDAR - LOGÍSTICA Y ACUERDOS DEL DÍA:');
+        lines.push('   ' + noOlvProg);
+        lines.push('');
+      }
+
+      lines.push('1. EVALUACIÓN DEL CAMINAR 2026 Y HITO DOCUMENTAL (BLOQUE 1 - 12:05 HRS):');
+      objNames.forEach((name, i) => {
+        lines.push('- ' + name + ': Nivel ' + (levels[i] || 'Sin evaluar'));
+      });
+      if (logros) lines.push('  * Logros alcanzados: ' + logros);
+      if (retos) lines.push('  * Retos y ajustes: ' + retos);
+      if (aprendizajes) lines.push('  * Aprendizajes clave: ' + aprendizajes);
+      lines.push('- Hito Documental: Validación técnica de "Lineamientos generales para el reconocimiento eclesial de la escuela católica en Chile" (Edición octubre 2026) para su presentación al Área de Educación y trámite ante la Asamblea Plenaria de la CECh.');
+      if (noOlvB1) lines.push('  * Para no olvidar (Evaluación y Lineamientos): ' + noOlvB1);
+      lines.push('');
+
+      lines.push('2. COSECHA DE "LA COMISIÓN QUE SOÑAMOS" (BLOQUE 2 - 14:30 HRS):');
+      dreams.forEach((d, idx) => {
+        lines.push((idx + 1) + '. [' + d.category + '] (' + d.author + ')');
+        if (d.dream1) lines.push('   - Contará con: ' + d.dream1);
+        if (d.dream2) lines.push('   - Aportará en: ' + d.dream2);
+      });
+      lines.push('');
+
+      lines.push('3. CALENDARIZACIÓN DE INSUMOS 2027 Y RESPONSABLES:');
+      matrixRows.forEach(r => {
+        const trim = (r.trimestre || '').replace(/\s+/g, ' ').trim();
+        const insumo = (r.insumo || '').replace(/\s+/g, ' ').trim();
+        const obj = (r.objetivo || '').replace(/\s+/g, ' ').trim();
+        const resp = (r.responsable || '').trim() || '[Por definir]';
+        lines.push('- ' + trim + ' (' + obj + '): ' + insumo);
+        lines.push('  Responsables: ' + resp);
+        lines.push('');
+      });
+      if (noOlvB2) {
+        lines.push('  * Para no olvidar (Proyección 2027): ' + noOlvB2);
+        lines.push('');
+      }
+
+      lines.push('4. DIÁLOGO CON ÓSCAR PÉREZ Y HORIZONTE CIEC (BLOQUE 3 - 16:00 HRS):');
+      if (b1Notes) lines.push('- Ecos e ideas fuerza: ' + b1Notes);
+      b1Res.forEach(r => lines.push('- Documento/Enlace: ' + r.title + ' (' + r.url + ')'));
+      lines.push('');
+
+      lines.push('5. PROPUESTA LITÚRGICA X ENCUENTRO INTERAMERICANO CIEC (9 Y 10 ABRIL 2027):');
+      lines.push('- Borrador de referencia: https://docs.google.com/document/d/1ms0vx-bwFmYJNG-CVrw-5USBxvlwpjltD-S1qLVTnH4/edit?usp=sharing');
+      lines.push('- Ritos iniciales y acogida delegaciones (9 abril): ' + document.getElementById('misa-monicion').value.trim());
+      lines.push('- Palabra y Oración Universal continental: ' + document.getElementById('misa-signos').value.trim());
+      lines.push('- Presentación de dones y despedida (9 abril): ' + document.getElementById('misa-ofrendas').value.trim());
+      lines.push('- Misa de Cierre y Envío Misionero (10 abril): ' + document.getElementById('misa-envio').value.trim());
+      if (noOlvB3) lines.push('- Para no olvidar (CIEC y Liturgias Abril 2027): ' + noOlvB3);
+      lines.push('');
+
+      lines.push('6. MEMORIA VISUAL Y ÁLBUM DEL ENCUENTRO:');
+      lines.push('- Álbum compartido Google Fotos: https://photos.app.goo.gl/iwEiSrgc9oCksreP7');
+      lines.push('');
+
+      lines.push('7. SÍNTESIS FINAL Y OBSERVACIONES GENERALES:');
+      lines.push(notes || '(Sin observaciones adicionales registradas)');
+
+      return lines.join('\n');
+    }
+
+    function downloadActa() {
+      const content = buildActaText();
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Acta_Cierre_Comision_Pastoral_Educativa_2026.txt';
+      a.click();
+      URL.revokeObjectURL(url);
+      flashStatus('Acta descargada correctamente');
+    }
+
+    function copySummary() {
+      const content = buildActaText();
+      navigator.clipboard.writeText(content).then(() => {
+        flashStatus('Resumen copiado al portapapeles');
+      });
+    }
+
+    function flashStatus(msg) {
+      const el = document.getElementById('status-msg');
+      el.textContent = msg;
+      setTimeout(() => {
+        el.textContent = 'Guardado automáticamente en este navegador';
+      }, 2500);
+    }
+
+    function openModal(id) {
+      renderSlide();
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.classList.contains('modal-backdrop')) {
+        e.target.classList.remove('open');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Init
+    loadNoOlvidar();
+    renderB1Questions();
+    renderB1Resources();
+    loadB1Notes();
+    loadMisa();
+    loadEval();
+    renderDreams();
+    renderMatrix();
+    loadNotes();
+  </script>
 </body>
 </html>
